@@ -1,0 +1,15 @@
+3D 舞台的源码（桌宠实际运行的是打包好的 src/lib3d/stage3d.bundle.js）
+
+  stage.js    舞台：载入模型、播放舞单、衔接过渡、表情、跟着音乐、每帧的处理顺序
+  moves.js    手写的舞步库（加新舞步就在 MOVES 里加一项，写好 beats、desc 和 f）
+  rig.js      骨骼换算：手放在哪 → 手臂怎么转（两节骨的 IK）、手型、手腕
+  collide.js  防穿模：用模型自带的刚体当碰撞体，检查手臂和腿
+  beats.js    从音乐估计 BPM 和第一拍
+  entry.js    打包入口
+
+改了之后重新打包（需要 Node.js）：
+  npm i three@0.171.0 esbuild@0.24.0
+  npx esbuild entry.js --bundle --minify --format=iife --outfile=../lib3d/stage3d.bundle.js
+加了新舞步还要更新 ../lib3d/moves.json（给聊天模型看的舞步清单：name、beats、desc）。
+
+用到的库：three.js r171（MIT，见 ../lib3d/three.LICENSE.txt），ammo.js（zlib）。

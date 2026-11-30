@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>冬弥桌宠 · 小提琴</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; media-src 'self' data: blob:">
+<style>
+  :root { --ink: #2f3a52; --sub: #5f6d8c; --line: #bfd7ef; --accent: #0077dd; --bg: #f1f7ff; --hl: #d6e9ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px 18px 18px; font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); font-size: 13.5px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  input, select, textarea { font: inherit; color: var(--ink); padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; outline: none; }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  #title { flex: 1; min-width: 0; }
+  #saved { width: 150px; }
+  textarea { width: 100%; height: 150px; resize: vertical; margin-top: 10px; line-height: 1.7; font-size: 15px; letter-spacing: 1px;
+    font-family: Consolas, "Cascadia Mono", "Microsoft YaHei UI", monospace; }
+  button { font: inherit; padding: 7px 13px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; min-width: 84px; }
+  button.primary:hover { background: #005fae; }
+  .hint { color: #8b97b3; font-size: 11.5px; line-height: 1.6; margin-top: 6px; }
+  .hint code { background: #e8edf6; border-radius: 4px; padding: 0 4px; color: #3f5a90; font-family: Consolas, monospace; }
+  #msg { min-height: 1.5em; margin-top: 6px; font-size: 12.5px; color: var(--sub); }
+  #msg.err { color: #b0475a; } #msg.ok { color: #4b8a5f; }
+  #preview { margin-top: 8px; padding: 10px 12px; min-height: 48px; max-height: 120px; overflow-y: auto; background: #fff; border: 1.5px solid #dfe5f1; border-radius: 10px;
+    font-family: Consolas, "Microsoft YaHei UI", monospace; font-size: 15px; line-height: 1.8; white-space: pre-wrap; color: #8b97b3; }
+  #preview .n { color: var(--ink); border-radius: 4px; transition: background .08s; }
+  #preview .n.on { background: var(--accent); color: #fff; }
+  .bar { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
+  .check { display: flex; align-items: center; gap: 6px; color: var(--sub); font-size: 12.5px; cursor: pointer; margin-left: auto; }
+  .check input { margin: 0; accent-color: var(--accent); }
+  /* 内置曲目 */
+  #lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 8px; }
+  .piece { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #fff; border: 1.5px solid #dfe5f1; border-radius: 10px; }
+  .piece.on { border-color: var(--accent); background: var(--hl); }
+  .piece .t { flex: 1; min-width: 0; }
+  .piece .t b { display: block; font-weight: 600; font-size: 13px; }
+  .piece .t small { display: block; color: #8b97b3; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .piece button { padding: 3px 8px; font-size: 12px; }
+  h3 { font-size: 12.5px; font-weight: 600; color: var(--accent); margin: 14px 0 0; letter-spacing: 1px; }
+</style></head>
+<body>
+  <div class="row">
+    <input id="title" maxlength="30" placeholder="曲名（保存时用）">
+    <select id="saved" title="已保存的曲子"><option value="">已保存的曲子…</option></select>
+    <button id="save">保存</button>
+    <button id="del" title="删除选中的曲子">删除</button>
+  </div>
+  <textarea id="score" spellcheck="false" placeholder="1=D 4/4 ♩=90&#10;3 3 4 5 | 5 4 3 2 | 1 1 2 3 | 3. 2_ 2 - |"></textarea>
+  <div class="hint">
+    <code>1</code>–<code>7</code> 是音，<code>0</code> 休止，<code>-</code> 延长一拍；
+    高八度加 <code>'</code>（<code>1'</code>），低八度加 <code>,</code>（<code>5,</code>）；
+    升降号写在前面 <code>#4</code> <code>b7</code>；
+    <code>_</code> 半拍（<code>1_</code>），<code>.</code> 附点（<code>1.</code>）；
+    双音 <code>[15]</code>（两根弦一起拉）；<code>|</code> 小节线；
+    开头写调和速度 <code>1=D</code> <code>♩=100</code>；<code>//</code> 后面是注释。<br>小提琴最低的音是 G（<code>1=C</code> 时是 <code>5,</code>），太低的音会拉不好听。
+  </div>
+  <div id="msg"></div>
+  <div class="bar">
+    <button id="play" class="primary">▶ 播放</button>
+    <button id="stop" disabled>■ 停止</button>
+    <button id="wav">导出 WAV</button>
+    <button id="midi">导出 MIDI</button>
+    <button id="compose" title="按他此刻的心情写一段">让他写一段</button>
+    <label class="check" title="你写的曲子拉出来时，他会在桌面上听"><input type="checkbox" id="share" checked> 让他也听</label>
+  </div>
+  <div id="preview"></div>
+  <h3>内置独奏曲（点 ▶ 由冬弥来拉；点“看谱”把谱子放进上面）</h3>
+  <div id="lib"></div>
+  <script src="jianpu.js"></script>
+  <script src="pieces.js"></script>
+  <script src="synth.js"></script>
+</body></html>

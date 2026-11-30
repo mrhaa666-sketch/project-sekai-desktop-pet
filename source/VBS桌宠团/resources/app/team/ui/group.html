@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Vivid BAD SQUAD · 群聊</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+<link rel="stylesheet" href="team.css">
+<style>
+body{display:flex;overflow:hidden}
+#side{width:250px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column}
+#brand{padding:16px 16px 10px;font-weight:700;letter-spacing:.5px}
+#brand small{display:block;font-weight:400;color:var(--sub);font-size:12px;margin-top:2px}
+#roster{flex:1;overflow:auto;padding:4px 8px}
+.mem{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;cursor:pointer;position:relative}
+.mem:hover{background:var(--panel2)}
+.mem.sel{background:#493047}
+.mem .info{flex:1;min-width:0}
+.mem .nm{font-weight:600}
+.mem .rl{font-size:12px;color:var(--sub)}
+.mem .dot{position:absolute;left:35px;top:34px;width:11px;height:11px;border-radius:50%;border:2px solid var(--panel);background:#6b6680}
+.mem.on .dot{background:var(--ok)}
+.mem.off .av{filter:grayscale(1);opacity:.55}
+.mem .ctl{display:none;margin-top:6px;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
+.mem.sel .ctl{display:flex}
+.mem .ctl label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.mem .ctl a{color:var(--accent2);cursor:pointer;text-decoration:none}
+.all .av{background:linear-gradient(135deg,#ff6699,#00bbdd,#ff7722,#0077dd)}
+#sideFoot{padding:10px;border-top:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+#main{flex:1;display:flex;flex-direction:column;min-width:0}
+#head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+#head .t{flex:1;font-weight:600}
+#log{flex:1;overflow:auto;padding:14px 18px}
+.line{display:flex;gap:10px;margin:10px 0;align-items:flex-start}
+.line .body{max-width:76%}
+.line .who{font-size:12.5px;color:var(--sub)}
+.line .who b{font-weight:600}
+.line .txt{background:var(--panel2);padding:7px 11px;border-radius:4px 12px 12px 12px;margin-top:2px;white-space:pre-wrap;word-break:break-word}
+.line.me{flex-direction:row-reverse}
+.line.me .txt{background:var(--accent);color:#fff;border-radius:12px 4px 12px 12px}
+.line.me .who{text-align:right}
+.line .tag{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:0 5px;margin-left:5px}
+.day{text-align:center;color:var(--sub);font-size:12px;margin:14px 0 6px}
+#typing{height:22px;padding:0 18px;color:var(--sub);font-size:12.5px}
+#compose{border-top:1px solid var(--line);padding:10px 14px}
+#targets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:12.5px;cursor:pointer;color:var(--sub);background:transparent}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.off{opacity:.4}
+#row{display:flex;gap:8px}
+#input{flex:1;resize:none;height:62px}
+#err{color:var(--err);font-size:12.5px;min-height:18px;padding:2px 2px 0}
+/* 设置 */
+#settings{position:fixed;inset:0;background:rgba(10,13,24,.72);display:none;align-items:center;justify-content:center;z-index:10}
+#settings.show{display:flex}
+#sbox{width:min(760px,94vw);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+#sbox h2{margin:0 0 4px;font-size:18px}
+#sbox h3{margin:18px 0 8px;font-size:14.5px;color:var(--accent2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.grid .f{display:flex;flex-direction:column;gap:3px}
+.grid .f.w{grid-column:1/-1}
+.f .hint{font-size:11.5px;color:var(--sub)}
+.voices{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center}
+.sfoot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;align-items:center}
+.sfoot .msg{flex:1;margin:0}
+</style></head>
+<body>
+<aside id="side">
+  <div id="brand">Vivid BAD SQUAD<small>桌宠团 · 四个人的群聊</small></div>
+  <div id="roster"></div>
+  <div id="sideFoot"><button id="openSettings" class="primary">团队设置</button></div>
+</aside>
+<main id="main">
+  <div id="head"><span class="t" id="title">对 大家 说</span><button id="stop" class="ghost" title="让还没说完的人先停下">停一下</button><button id="clear" class="ghost">清空记录</button></div>
+  <div id="log"></div>
+  <div id="typing"></div>
+  <div id="compose">
+    <div id="targets"></div>
+    <div id="row"><textarea id="input" maxlength="500" placeholder="说点什么…（Enter 发送，Shift+Enter 换行）"></textarea><button id="send" class="primary">发送</button></div>
+    <div id="err"></div>
+  </div>
+</main>
+
+<div id="settings"><div id="sbox">
+  <h2>团队设置</h2>
+  <div class="sub">密钥和模型只填一次，四个人一起用。也可以在任何一个成员自己的设置里改，改完会同步给其他人。密钥只保存在这台电脑上，不会显示在这里（留空表示不改）。</div>
+  <h3>称呼</h3>
+  <div class="grid">
+    <div class="f"><label>大家怎么称呼你</label><input id="s_name" maxlength="20"></div>
+    <div class="f"><label>日语里怎么称呼你（念出来用）</label><input id="s_jaName" maxlength="30"></div>
+  </div>
+  <h3>聊天模型（群聊、单独聊天、翻唱时转假名都用它）</h3>
+  <div class="grid">
+    <div class="f"><label>API 地址</label><input id="s_apiBase" placeholder="https://api.deepseek.com"></div>
+    <div class="f"><label>模型名</label><input id="s_model" placeholder="deepseek-chat"></div>
+    <div class="f w"><label>API 密钥</label><input id="s_apiKey" type="password" autocomplete="off"><span class="hint" id="h_apiKey"></span></div>
+  </div>
+  <h3>声音（MiniMax 语音，每人使用各自的音色，翻唱也使用对应角色的音色）</h3>
+  <div class="grid">
+    <div class="f"><label><input type="checkbox" id="s_ttsEnabled"> 让大家开口说话（念日语）</label></div>
+    <div class="f"><label>语音模型</label><input id="s_ttsModel" placeholder="speech-2.8-hd"></div>
+    <div class="f"><label>平台地址</label><input id="s_ttsBase" placeholder="https://api.minimaxi.com"></div>
+    <div class="f"><label>GroupId（没有就留空）</label><input id="s_ttsGroupId"></div>
+    <div class="f w"><label>MiniMax API 密钥</label><input id="s_ttsKey" type="password" autocomplete="off"><span class="hint" id="h_ttsKey"></span></div>
+    <div class="f w"><label>每个人的复刻音色 ID（在 MiniMax 上复刻得到）</label><div class="voices" id="voices"></div></div>
+  </div>
+  <h3>看图（看屏幕或看你发的图片时使用）</h3>
+  <div class="grid">
+    <div class="f"><label>看图平台地址</label><input id="s_visionBase" placeholder="https://api.siliconflow.cn/v1"></div>
+    <div class="f"><label>看图模型</label><input id="s_visionModel"></div>
+    <div class="f w"><label>看图用的 API 密钥</label><input id="s_visionKey" type="password" autocomplete="off"><span class="hint" id="h_visionKey"></span></div>
+  </div>
+  <h3>群聊</h3>
+  <div class="grid">
+    <div class="f"><label>单独和某个人聊时，其他人插话</label><select id="s_interject"><option value="off">不插话</option><option value="sometimes">偶尔</option><option value="often">经常</option></select></div>
+    <div class="f"><label>每一轮最多几句</label><select id="s_maxLines"><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+  </div>
+  <h3>每个人自己的完整设置</h3>
+  <div id="memberLinks" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+  <div class="sfoot"><div class="msg" id="smsg"></div><button id="scancel">关闭</button><button id="ssave" class="primary">保存</button></div>
+</div></div>
+<script src="group-ui.js"></script>
+</body></html>

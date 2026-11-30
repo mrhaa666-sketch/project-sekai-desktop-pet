@@ -1,0 +1,9 @@
+{
+  "id": "hello-minimal",
+  "name": "最小示例：打个招呼",
+  "version": "1.0.0",
+  "description": "最小的插件写法：在“插件”菜单里加一项，点一下她就说句话。",
+  "main": "main.js",
+  "apiVersion": 1,
+  "pets": ["*"]
+}

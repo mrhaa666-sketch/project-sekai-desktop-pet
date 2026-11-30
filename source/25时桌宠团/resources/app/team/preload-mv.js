@@ -1,0 +1,30 @@
+// MV 窗口：只暴露做 MV 需要的接口（密钥不会传到页面）
+const { contextBridge, ipcRenderer } = require('electron');
+const inv = (ch) => (p) => ipcRenderer.invoke(ch, p);
+contextBridge.exposeInMainWorld('mvAPI', {
+  roster: () => ipcRenderer.invoke('team-roster'),
+  config: inv('mv-config'),
+  newProject: inv('mv-new-project'),
+  save: inv('mv-save'),
+  read: inv('mv-read'),
+  openFolder: inv('mv-open-folder'),
+  reveal: inv('mv-reveal'),
+  pick: inv('mv-pick'),
+  compose: inv('mv-compose'),
+  lyrics: inv('mv-lyrics'),
+  storyboard: inv('mv-storyboard'),
+  paint: inv('mv-paint'),
+  singPrepare: inv('mv-sing-prepare'),
+  singVoice: inv('mv-sing-voice'),
+  editPlan: inv('mv-edit-plan'),
+  exportVideo: inv('mv-export'),
+  chat: inv('mv-chat'),
+  skipChat: () => ipcRenderer.send('mv-chat-skip'),
+  onTalk: (cb) => ipcRenderer.on('mv-talk', (_e, v) => cb(v)),
+  singToPet: inv('mv-sing-to-pet'),
+  cancel: (id) => ipcRenderer.send('mv-cancel', id),
+  openGroup: () => ipcRenderer.send('team-open-group'),
+  openMemberSettings: (id) => ipcRenderer.send('team-open-member-settings', id),
+  onProgress: (cb) => ipcRenderer.on('mv-progress', (_e, v) => cb(v)),
+  onRoster: (cb) => ipcRenderer.on('team-roster', (_e, v) => cb(v)),
+});

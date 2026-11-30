@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light;
+  --ink: #2f3a52;
+  --sub: #5f6d8c;
+  --hint: #596982;
+  --line: #c9d4ea;
+  --line2: #bacbe6;
+  --accent: #4a6fb5;
+  --accent-d: #3d5e9e;
+  --soft: #eaf0fa;
+  --mist: #f8faff;
+  --bg: #f4f6fb;
+  --ok: #3e7852;
+  --err: #a43250;
+  --warn: #865a25;
+  --control-radius: 8px;
+  --font: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+
+:root[data-character="Kohane"] {
+  --accent: #ff6699;
+  --accent-d: #76324c;
+  --accent-ink: #432535;
+  --ink: color-mix(in srgb, var(--accent-d) 34%, #262834);
+  --sub: color-mix(in srgb, var(--accent-d) 58%, #535966);
+  --hint: var(--sub);
+  --line: color-mix(in srgb, var(--accent) 29%, #fff);
+  --line2: color-mix(in srgb, var(--accent) 42%, #fff);
+  --soft: color-mix(in srgb, var(--accent) 15%, #fff);
+  --mist: color-mix(in srgb, var(--accent) 4%, #fff);
+  --bg: color-mix(in srgb, var(--accent) 8%, #fff);
+}
+
+:root[data-character="An"] {
+  --accent: #00bbdd;
+  --accent-d: #00596a;
+  --accent-ink: #062e36;
+  --ink: color-mix(in srgb, var(--accent-d) 34%, #262834);
+  --sub: color-mix(in srgb, var(--accent-d) 58%, #535966);
+  --hint: var(--sub);
+  --line: color-mix(in srgb, var(--accent) 29%, #fff);
+  --line2: color-mix(in srgb, var(--accent) 42%, #fff);
+  --soft: color-mix(in srgb, var(--accent) 15%, #fff);
+  --mist: color-mix(in srgb, var(--accent) 4%, #fff);
+  --bg: color-mix(in srgb, var(--accent) 8%, #fff);
+}
+
+:root[data-character="Akito"] {
+  --accent: #ff7722;
+  --accent-d: #854012;
+  --accent-ink: #452608;
+  --ink: color-mix(in srgb, var(--accent-d) 34%, #262834);
+  --sub: color-mix(in srgb, var(--accent-d) 58%, #535966);
+  --hint: var(--sub);
+  --line: color-mix(in srgb, var(--accent) 29%, #fff);
+  --line2: color-mix(in srgb, var(--accent) 42%, #fff);
+  --soft: color-mix(in srgb, var(--accent) 15%, #fff);
+  --mist: color-mix(in srgb, var(--accent) 4%, #fff);
+  --bg: color-mix(in srgb, var(--accent) 8%, #fff);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font: 13.5px/1.6 var(--font); color: var(--ink); background: var(--bg); }
+label { display: block; margin: 10px 0 4px; color: var(--sub); font-size: 12.5px; }
+input, select, textarea {
+  width: 100%; font: inherit; color: var(--ink); padding: 7px 10px;
+  border: 1.5px solid var(--line); border-radius: var(--control-radius); background: #fff;
+}
+input[type="range"] { accent-color: var(--accent); }
+button {
+  font: inherit; padding: 7px 14px; border: 1.5px solid var(--line); border-radius: var(--control-radius);
+  background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); }
+button.primary:hover:not(:disabled) { background: var(--accent-d); border-color: var(--accent-d); color: #fff; }
+button.small { padding: 4px 10px; font-size: 12px; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent-d); outline-offset: 2px; }
+.hint { color: var(--hint); font-size: 12px; line-height: 1.5; }

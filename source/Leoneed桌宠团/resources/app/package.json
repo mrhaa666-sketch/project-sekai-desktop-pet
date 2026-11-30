@@ -1,0 +1,9 @@
+{
+  "name": "leoneed-team",
+  "version": "1.0.2",
+  "description": "Leo/need 四人桌宠团：星乃一歌、天马咲希、望月穗波、日野森志步",
+  "main": "team/main.js",
+  "author": "",
+  "license": "ISC",
+  "productName": "Leoneed桌宠团"
+}

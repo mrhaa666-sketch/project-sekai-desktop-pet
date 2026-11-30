@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>实乃里 · 3D 舞台</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: blob:; media-src 'self' blob:">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; user-select: none; }
+  body { -webkit-app-region: drag; font: 12px "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #bar { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; opacity: 0; transition: opacity .2s; -webkit-app-region: no-drag; }
+  body:hover #bar { opacity: 1; }
+  #bar button { font: inherit; border: 0; border-radius: 8px; padding: 4px 9px; background: rgba(255, 248, 243, .92); color: #b05923; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+  #bar button:hover { background: #fff; }
+  #tip { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 3px 10px; border-radius: 99px; background: rgba(255, 248, 243, .9); color: #9b735b; white-space: nowrap; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #tip.show { opacity: 1; }
+  #load { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 6px 14px; border-radius: 99px; background: rgba(255, 248, 243, .92); color: #9b735b; }
+</style></head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="bar"><button id="panel" title="打开编舞面板">编舞</button><button id="stop" title="停止跳舞">停止</button><button id="close" title="关掉舞台">×</button></div>
+  <div id="tip"></div>
+  <div id="load">正在准备舞台……</div>
+  <script src="lib3d/ammo.wasm.js"></script>
+  <script src="lib3d/stage3d.bundle.js"></script>
+  <script src="dance-ui.js"></script>
+</body></html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>司桌宠 · 好感（调试）</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'">
+<style>
+  :root { --ink: #2f3a52; --sub: #5f6d8c; --line: #ffe6b2; --accent: #ffaa00; --bg: #fff7e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px 18px 20px; font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); font-size: 13.5px; }
+  h2 { font-size: 13px; font-weight: 600; color: #533507; margin: 18px 0 8px; letter-spacing: 1px; }
+  h2:first-child { margin-top: 0; }
+  .big { display: flex; align-items: baseline; gap: 10px; }
+  .big b { font-size: 30px; color: #533507; font-variant-numeric: tabular-nums; }
+  .big span { color: var(--sub); }
+  .bar { position: relative; height: 10px; border-radius: 6px; background: #dfe5f1; margin: 8px 0 4px; overflow: hidden; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 6px; }
+  .ticks { position: relative; height: 16px; font-size: 11px; color: #97a6c2; }
+  .ticks span { position: absolute; transform: translateX(-2px); white-space: nowrap; }
+  .hint { color: #8b97b3; font-size: 11.5px; line-height: 1.6; margin: 6px 0; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input { font: inherit; color: var(--ink); padding: 6px 9px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; outline: none; width: 76px; }
+  input[type=range] { width: 100%; padding: 0; border: 0; accent-color: var(--accent); }
+  button { font: inherit; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .check { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .check input { width: auto; accent-color: var(--accent); }
+  .log { display: flex; flex-direction: column; gap: 5px; }
+  .log div { background: #fff; border: 1.5px solid #dfe5f1; border-radius: 8px; padding: 6px 10px; display: flex; gap: 10px; font-size: 12.5px; }
+  .log .d { width: 34px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .log .up { color: #4b8a5f; } .log .down { color: #b0475a; }
+  .log .t { color: #97a6c2; white-space: nowrap; }
+  .log .r { flex: 1; }
+  pre { white-space: pre-wrap; background: #fff; border: 1.5px dashed #dfe5f1; border-radius: 8px; padding: 8px 10px; font: 12px/1.6 "Microsoft YaHei UI", sans-serif; color: var(--sub); margin: 0; }
+  #ok { color: #4b8a5f; font-size: 12.5px; }
+</style></head>
+<body>
+  <h2>现在的好感</h2>
+  <div class="big"><b id="val">–</b><span id="band"></span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="ticks" id="ticks"></div>
+  <div class="hint">这是隐性的数值，他自己不会说出来。每次聊天时由聊天模型判断要不要变（大多数时候不变），会影响他对你的态度。数值存在 affection.json 里。</div>
+
+  <h2>心情余韵</h2>
+  <div class="row"><span id="mood">–</span><button id="clearMood">清掉余韵</button></div>
+  <div class="hint">比较强的心情不会马上消失，会随时间慢慢回落；回落之前，待机时脸上会留一点点，聊天时他也知道自己还没缓过来。</div>
+
+  <h2>他这次会看到的</h2>
+  <pre id="tail"></pre>
+
+  <h2>最近的变化</h2>
+  <div class="log" id="log"></div>
+
+  <h2>调整</h2>
+  <div class="row"><span>直接改成</span><input id="setVal" type="number" min="0" max="100"><button id="setBtn">改</button><button id="openFile">打开文件所在位置</button></div>
+  <label class="check" style="margin-top:10px"><input type="checkbox" id="affectionEnabled"> 开启好感变化</label>
+  <div class="row" style="margin-top:8px">
+    <span>一次最多变</span><input id="affectionMaxStep" type="number" min="1" max="10">
+    <span>一天最多累计变</span><input id="affectionDayCap" type="number" min="1" max="50">
+    <span>心情半衰期（分钟）</span><input id="moodHalfLife" type="number" min="1" max="240">
+  </div>
+  <div class="row" style="margin-top:8px"><button id="saveCfg">保存设置</button><span id="ok"></span></div>
+  <script src="affection.js"></script>
+</body></html>

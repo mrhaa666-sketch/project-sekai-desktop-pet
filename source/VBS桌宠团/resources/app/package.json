@@ -1,0 +1,6 @@
+{
+  "name": "vbs-team",
+  "productName": "VBS 桌宠团",
+  "main": "team/main.js",
+  "version": "1.0.0"
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>瑞希桌宠 · 瑞希的记忆</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<link rel="stylesheet" href="mizuki-ui.css">
+</head>
+<body class="mz-memory">
+  <div class="mz-head">
+    <div class="mz-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 11.5 4.6 7.3c-1-.6-2.4.1-2.4 1.3v5.8c0 1.2 1.4 1.9 2.4 1.3L12 11.5Zm0 0 7.4-4.2c1-.6 2.4.1 2.4 1.3v5.8c0 1.2-1.4 1.9-2.4 1.3L12 11.5Z" fill="rgba(255,255,255,.28)"/><circle cx="12" cy="11.5" r="2.1" fill="currentColor" stroke="none"/><path d="m10.6 13.4-2.1 6.4M13.4 13.4l2.1 6.4"/></svg></div>
+    <div><h1 class="mz-title">瑞希的记忆</h1><span class="mz-kicker">Amia · Memories</span></div>
+  </div>
+  <div class="tabs" role="tablist"><div class="tab on" data-k="memory" role="tab" tabindex="0">瑞希记得的事</div><div class="tab" data-k="knowledge" role="tab" tabindex="0">资料库</div></div>
+  <div id="notReady" class="hint" style="display:none"></div>
+
+  <section id="pMemory" class="mz-card">
+    <div class="hint">聊天时，瑞希会把关于你的重要的事记下来（喜好、经历、计划、约定）。之后你说到相关的话题，瑞希就会想起来。记错了可以改或删。</div>
+    <div class="row"><input id="q" placeholder="搜索（按意思找，不用一字不差）"><button id="qBtn">搜索</button><button id="qClear" class="small">清除</button></div>
+    <div class="row" style="margin-top:8px"><input id="newMem" placeholder="手动加一条，比如：不吃香菜" maxlength="200"><button id="addMem" class="primary">添加</button></div>
+  </section>
+  <section id="pKnow" class="mz-card" style="display:none">
+    <div class="hint">导入 txt / md 文件当作瑞希的资料（比如设定集、剧情整理、你写的笔记）。会切成小段存起来，聊到相关内容时瑞希能查到。同名文件重新导入会替换旧的。</div>
+    <div class="row"><button id="import" class="primary">导入文件…</button><span class="hint" style="margin:0 0 0 4px">也可以手动加一段：</span></div>
+    <div class="row" style="margin-top:8px"><textarea id="newKnow" placeholder="一段资料文字"></textarea><button id="addKnow" style="align-self:flex-end">添加</button></div>
+  </section>
+
+  <div id="status"></div>
+  <div class="list" id="list"></div>
+  <div id="recall"></div>
+  <div class="mz-foot">
+    <button id="reembed" class="small" title="换了 embedding 模型后用">全部重新计算向量</button>
+    <button id="clearAll" class="small danger">清空这一页</button>
+  </div>
+  <script src="memory.js"></script>
+  <script src="mizuki-tabs.js"></script>
+</body></html>

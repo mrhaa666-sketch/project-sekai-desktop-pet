@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>初音未来桌宠 · 未来的歌</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:">
+<style>
+  :root { --ink: #2c3438; --sub: #59666c; --hint: #75828a; --line: #d3dcdf; --line2: #bccacf; --accent: #3a7a82; --accent-d: #2d636a; --soft: #e6f1f2; --mist: #eef2f3; --bg: #f4f6f7; --card: #ffffff; --pink: #b85d86; --ok: #3f7d5a; --err: #a8394f; --warn: #9a6b26; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 13.5px/1.6 "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 20px 8px; }
+  .mark { width: 38px; height: 38px; flex: none; border-radius: 12px; background: linear-gradient(135deg, #8fb7bc, var(--accent)); color: #fff; display: grid; place-items: center; font-size: 20px; }
+  h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: 1px; }
+  .sub { color: var(--sub); font-size: 12px; }
+  .cfg { margin-left: auto; display: flex; gap: 8px; align-items: center; font-size: 12px; }
+  .pill { padding: 3px 10px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line); white-space: nowrap; max-width: 360px; overflow: hidden; text-overflow: ellipsis; color: var(--sub); }
+  .pill.ok { color: var(--ok); border-color: #bcd9c8; background: #f1f8f4; } .pill.bad { color: var(--err); border-color: #e6bcc5; background: #fbf1f3; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(360px, 0.9fr) minmax(400px, 1.1fr); gap: 14px; padding: 4px 20px 18px; }
+  .col { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  h2 { margin: 0 0 10px; font-size: 14.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  h2::before { content: ''; width: 3px; height: 15px; background: var(--accent); border-radius: 2px; }
+  h2 .right { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--hint); }
+  label { display: block; margin: 10px 0 4px; color: var(--sub); font-size: 12.5px; }
+  input, select, textarea { width: 100%; font: inherit; color: var(--ink); padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 9px; background: #fff; outline: none; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #3a7a8218; }
+  input[type=checkbox] { width: auto; accent-color: var(--accent); margin: 0 6px 0 0; vertical-align: -2px; }
+  textarea { resize: vertical; line-height: 1.75; min-height: 170px; }
+  button { font: inherit; font-size: 13px; padding: 7px 14px; border: 1.5px solid var(--line2); border-radius: 9px; background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  button:hover:not(:disabled) { border-color: var(--accent); background: var(--soft); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover:not(:disabled) { background: var(--accent-d); }
+  button.danger { color: var(--err); border-color: #e3bcc4; }
+  button.small { padding: 4px 10px; font-size: 12px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 10px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .hint { color: var(--hint); font-size: 12px; line-height: 1.65; margin-top: 6px; }
+  .notice { font-size: 12px; line-height: 1.65; padding: 8px 10px; border-radius: 10px; background: var(--mist); color: var(--sub); margin-top: 10px; }
+  .msg { min-height: 1.4em; font-size: 12.5px; margin-top: 8px; white-space: pre-wrap; color: var(--sub); }
+  .msg.err { color: var(--err); } .msg.ok { color: var(--ok); } .msg.warn { color: var(--warn); }
+  .stages { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+  .stages li { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--hint); }
+  .stages li::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--line2); flex: none; }
+  .stages li.on { color: var(--ink); font-weight: 600; } .stages li.on::before { background: var(--accent); border-color: var(--accent); animation: pulse 1s ease-in-out infinite; }
+  .stages li.done { color: var(--ok); } .stages li.done::before { background: var(--ok); border-color: var(--ok); }
+  .stages li.fail { color: var(--err); font-weight: 600; } .stages li.fail::before { background: var(--err); border-color: var(--err); }
+  .stages li .d { margin-left: auto; font-weight: 400; color: var(--hint); font-variant-numeric: tabular-nums; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .bar { height: 6px; border-radius: 99px; background: #e2e9eb; overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .empty { text-align: center; color: var(--hint); padding: 40px 12px; border: 1.5px dashed var(--line2); border-radius: 12px; background: #f9fbfb; line-height: 1.9; }
+  .line { padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; margin-bottom: 8px; background: #fff; }
+  .line.on { border-color: var(--accent); background: var(--soft); }
+  .line .t { font-weight: 600; } .line .m { float: right; font-size: 11.5px; color: var(--hint); }
+  .units { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+  .u { display: inline-flex; flex-direction: column; align-items: center; min-width: 26px; padding: 2px 4px; border-radius: 6px; background: var(--mist); font-size: 12.5px; }
+  .u small { color: var(--accent); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .chip { font-size: 12px; padding: 2px 10px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line); }
+  .chip b { color: var(--accent); }
+  .player { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .player .time { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--sub); font-size: 12.5px; }
+  canvas { width: 100%; height: 90px; display: block; border-radius: 10px; background: #f1f5f6; border: 1.5px solid var(--line); margin-top: 8px; }
+  ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: #c3cfd3; border-radius: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">♪</div>
+  <div><h1>未来的歌</h1><div class="sub">导入曲子，她听完编出唱的调子；用你在 MiniMax 复刻的音色逐音合成，再和曲子混在一起</div></div>
+  <div class="cfg"><span id="cfgPill" class="pill">读取设置中…</span><button id="openSettings" class="small">设置</button></div>
+</header>
+<main>
+  <div class="col">
+    <section class="card">
+      <h2>曲子</h2>
+      <div class="row"><button id="pickSong">导入曲子…</button><button id="dropSong" class="small" hidden>移除</button><span class="hint" id="songName" style="margin:0">还没有导入（不导入就是清唱）</span></div>
+      <input type="file" id="songFileAudio" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac" hidden>
+      <canvas id="songWave" width="1000" height="120" hidden></canvas>
+      <div class="chips" id="songChips"></div>
+      <div class="row"><button id="anaCancel" class="small danger" hidden>停止分析</button><span class="hint" id="anaHint" style="margin:0"></span></div>
+      <label style="margin-top:8px"><input type="checkbox" id="listen">编调子前让她听一段（把最响的约 30 秒上传给设置里的听曲模型）</label>
+      <div class="hint" id="listenHint"></div>
+    </section>
+    <section class="card">
+      <h2>歌词</h2>
+      <textarea id="lyrics" maxlength="1200" placeholder="一行一句。日语、中文都可以。&#10;比如：&#10;誰もいないセカイで&#10;小さな声を探してた&#10;（想自己决定怎么分音，可以用 / 隔开：だ/れ/も/い/な/い）"></textarea>
+      <label for="melody">唱的调子（简谱，一行对应一行歌词；点“编调子”由她听完曲子后编好，也可以自己改）</label>
+      <textarea id="melody" maxlength="4000" style="min-height:110px;font-family:Consolas,'Cascadia Mono',monospace" placeholder="1 2 3_ 5_ 6- 0 5'.&#10;（空着就由她来编）"></textarea>
+      <details class="hint"><summary>简谱怎么写</summary>
+        音之间用空格隔开。1–7 是唱名（1 = 主音，按大调音阶），0 是休止（不占歌词）。<br>
+        前面加 # 或 b：升 / 降半音。后面加 ' ：高八度；加 , ：低八度（可以叠加，比如 1'' 、5,）。<br>
+        时值默认 1 拍；每个 _ 减半（5_ 半拍，5__ 四分之一拍）；每个 - 加 1 拍（5- 两拍）；. 变 1.5 倍（5. ）。<br>
+        每一行除去休止的音数，要和这一行歌词的音数一样（日语一拍一个音，中文一字一个音）。<br>
+        导入了曲子时，行首的 @小节.拍 表示从曲子的第几小节第几拍开始唱（都从 0 数），比如 @8.2 1 2 3-。</details>
+      <div class="row" style="margin-top:8px"><button id="importSong" class="small">导入歌曲文件…</button><button id="exportSong" class="small">导出歌曲文件…</button><input type="file" id="songFile" accept=".json,application/json" hidden><span class="hint" style="margin:0">歌曲文件是 JSON：歌词、简谱、速度、调式、升降调</span></div>
+      <label for="theme">没有歌词？给个主题让她写（需要聊天模型）</label>
+      <div class="row"><input id="theme" maxlength="200" placeholder="比如：深夜一个人作曲时的心情" style="flex:1"><button id="write">让她写</button></div>
+      <div class="three">
+        <div><label for="bpm">速度（BPM）</label><input id="bpm" type="number" min="50" max="160" placeholder="自动"></div>
+        <div><label for="mode">调式</label><select id="mode"><option value="">自动</option><option value="major">大调（明亮）</option><option value="minor">小调（安静、忧伤）</option></select></div>
+        <div><label for="keyShift">升降调（半音）</label><select id="keyShift"></select></div>
+      </div>
+      <div class="hint">升降调、改简谱、改速度后再点“唱！”：已经合成过的行直接在本机重新计算，不会再请求 MiniMax。</div>
+      <div class="row" style="margin-top:12px"><button id="prepare">编调子</button><button id="sing" class="primary" disabled>唱！</button><button id="cancel" class="danger" disabled>取消</button><span class="hint" id="hint"></span></div>
+      <div class="bar" id="barWrap" hidden><i id="bar"></i></div>
+      <ul class="stages" id="stages" hidden></ul>
+      <div class="msg" id="msg"></div>
+      <div class="notice">不合成任何乐器：导入了曲子就和曲子混在一起，没导入就是清唱。曲子在本机分析，只有勾选“让她听一段”时才上传一小段。<br>唱歌时会把每一行要唱的音（文字）发给 MiniMax 语音合成，用的是“设置 → 语音”里你复刻的音色，按 MiniMax 的价格计费；同一行同样的音会用本机缓存，不重复收费。<br>MiniMax 官方的音乐生成接口不能用复刻音色，所以这里是逐音合成再调音高，听起来像 VOCALOID / UTAU，不像真人演唱。</div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card">
+      <h2>唱的调子<span class="right" id="planMeta"></span></h2>
+      <div id="planEmpty" class="empty">导入曲子、写好歌词后点“编调子”。<br>每个音下面的数字是简谱（1 = 主音，' 是高八度），右边是拍数。</div>
+      <div id="plan" hidden></div>
+    </section>
+    <section class="card" id="resultCard" hidden>
+      <h2>唱好了<span class="right" id="resultMeta"></span></h2>
+      <canvas id="wave" width="1000" height="180"></canvas>
+      <audio id="audio" preload="auto"></audio>
+      <div class="player">
+        <button id="play" class="primary">▶ 试听</button><button id="stop">■ 停止</button><button id="toPet">让她唱给我听</button><button id="save">保存 WAV…</button>
+        <span class="time" id="time">0:00 / 0:00</span>
+      </div>
+      <div class="msg" id="saveMsg"></div>
+    </section>
+  </div>
+</main>
+<script src="sing-dsp.js"></script>
+<script src="sing-ui.js"></script>
+</body></html>

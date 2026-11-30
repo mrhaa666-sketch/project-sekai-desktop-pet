@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>志步桌宠 · 贝斯</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; media-src 'self' data: blob:">
+<style>
+  :root { --ink: #2f3a14; --sub: #5d6b33; --line: #d3e59a; --accent: #6f8f0e; --accent-d: #5a7509; --brand: #bbdd22; --bg: #fafcef; --hl: #eef7c8; --soft: #f2f8d8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 18px 18px; font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); font-size: 13.5px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  input, select, textarea { font: inherit; color: var(--ink); padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; outline: none; }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  #title { flex: 1; min-width: 0; }
+  #saved { width: 160px; }
+  textarea { width: 100%; height: 168px; resize: vertical; margin-top: 10px; line-height: 1.6; font-size: 14.5px; letter-spacing: 0.5px;
+    font-family: Consolas, "Cascadia Mono", "Microsoft YaHei UI", monospace; white-space: pre; overflow: auto; }
+  button { font: inherit; padding: 7px 13px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.primary { background: var(--brand); border-color: var(--accent); color: var(--ink); min-width: 84px; font-weight: 600; }
+  button.primary:hover { background: #a9cc12; }
+  .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 9px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; border-radius: 0; padding: 6px 13px; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  .lab { color: var(--sub); font-size: 12.5px; }
+  .hint { color: #7a8752; font-size: 11.5px; line-height: 1.65; margin-top: 6px; }
+  .hint code { background: var(--soft); border-radius: 4px; padding: 0 4px; color: #56710b; font-family: Consolas, monospace; }
+  #msg { min-height: 1.5em; margin-top: 6px; font-size: 12.5px; color: var(--sub); cursor: default; }
+  #msg.err { color: #b0475a; cursor: pointer; } #msg.ok { color: #3f8a62; }
+  .pv { margin-top: 8px; padding: 9px 12px; min-height: 44px; max-height: 150px; overflow: auto; background: #fff; border: 1.5px solid #e2eebb; border-radius: 10px;
+    font-family: Consolas, "Cascadia Mono", "Microsoft YaHei UI", monospace; font-size: 14px; line-height: 1.6; white-space: pre; color: #9aa673; }
+  .pv .n { color: var(--ink); border-radius: 3px; transition: background .06s; }
+  .pv .n.on { background: var(--brand); color: var(--ink); }
+  #tabWrap { display: none; } #tabWrap.show { display: block; }
+  .bar { display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+  .check { display: flex; align-items: center; gap: 6px; color: var(--sub); font-size: 12.5px; cursor: pointer; }
+  .check input { margin: 0; accent-color: var(--accent); }
+  .grow { margin-left: auto; }
+  h3 { font-size: 12.5px; font-weight: 600; color: var(--accent); margin: 14px 0 0; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+  h3 .lab { font-weight: 400; letter-spacing: 0; }
+  /* 指板 */
+  #fb { position: relative; margin-top: 8px; user-select: none; background: linear-gradient(#3b2a20, #2c1f18); border-radius: 6px; padding: 6px 0 6px 30px; }
+  #fb .str { position: relative; height: 22px; display: flex; }
+  #fb .str::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: var(--th, 1px); background: linear-gradient(#f2f2f2, #b9b9b9); transform: translateY(-50%); pointer-events: none; }
+  #fb .nm { position: absolute; left: -24px; top: 2px; width: 18px; text-align: center; color: #e9d9c8; font: 12px Consolas, monospace; }
+  #fb .fr { flex: 1; position: relative; border-right: 2px solid #b7a796; cursor: pointer; z-index: 1; display: grid; place-items: center; }
+  #fb .fr.f0 { flex: 0 0 26px; border-right: 4px solid #e8e2d6; }
+  #fb .fr span { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font: 10px Consolas, monospace; color: transparent; }
+  #fb .fr:hover span { background: rgba(140,170,20,.85); color: #fff; }
+  #fb .fr.down span { background: #fff; color: var(--accent); }
+  #fb .dots { position: absolute; left: 30px; right: 0; top: 0; bottom: 0; display: flex; pointer-events: none; }
+  #fb .dots div { flex: 1; position: relative; }
+  #fb .dots div.f0 { flex: 0 0 26px; }
+  #fb .dots div.d::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: rgba(255,255,255,.22); }
+  #fb .dots div.dd::after { content: ""; position: absolute; left: 50%; top: 30%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: rgba(255,255,255,.22); box-shadow: 0 calc(40% * 3) 0 rgba(255,255,255,.22); }
+  .fnum { display: flex; padding-left: 30px; margin-top: 3px; color: #9aa673; font: 10.5px Consolas, monospace; }
+  .fnum div { flex: 1; text-align: center; } .fnum div.f0 { flex: 0 0 26px; }
+  .tabtools { display: none; gap: 6px; } .tabtools.show { display: inline-flex; }
+</style></head>
+<body>
+  <div class="row">
+    <input id="title" maxlength="30" placeholder="曲名（保存时用）">
+    <select id="saved" title="已保存的曲子"><option value="">已保存的曲子…</option></select>
+    <button id="save">保存</button>
+    <button id="del" title="删除选中的曲子">删除</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <span class="lab">写法</span>
+    <div class="seg"><button id="modeJ" class="on">简谱</button><button id="modeT">四线谱</button></div>
+    <span class="lab" style="margin-left:10px">音色</span>
+    <select id="tone" title="写进谱子第一行的“音色=…”">
+      <option value="指弹" selected>指弹（圆润、温暖）</option>
+      <option value="拨片">拨片（清楚、有颗粒感）</option>
+      <option value="击弦">击弦（Slap，很亮、很弹）</option>
+      <option value="过载">过载（粗、有劲）</option>
+    </select>
+  </div>
+  <textarea id="score" spellcheck="false" wrap="off"></textarea>
+  <div class="hint" id="hintJ">
+    <code>1</code>–<code>7</code> 是音，<code>0</code> 休止，<code>-</code> 延长一拍；高八度加 <code>'</code>（<code>1'</code>），低八度加 <code>,</code>（<code>5,</code>）；
+    升降号写在前面 <code>#4</code> <code>b7</code>；<code>_</code> 半拍，<code>.</code> 附点；<code>~</code> 揉弦，<code>^</code> 推弦；<code>[15]</code> 双音；<code>|</code> 小节线；
+    <b>1 是这个调在贝斯上最低的主音</b>（<code>1=E</code> 时是空弦 E，<code>1=C</code> 时是 3 弦 3 品的 C）；
+    开头写 <code>1=E 4/4 ♩=120 音色=指弹</code>；另起一行写 <code>和弦：| E | C#m | A | B |</code> 会加一把干净的电吉他伴奏；<code>//</code> 后面是注释
+  </div>
+  <div class="hint" id="hintT" hidden>
+    四行一组，从上到下是 <code>G|</code>（1 弦，最细）到 <code>E|</code>（4 弦，最粗）；数字是品位，<code>0</code> 是空弦，<code>x</code> 闷音（悶音拨弦）；
+    每个字符默认 1/4 拍（开头写 <code>每格=1/2拍</code> 可以改）；<code>|</code> 小节线；
+    技巧：<code>5h7</code> 击弦（左手），<code>7p5</code> 勾弦，<code>5b7</code> 推弦，<code>5/7</code> <code>7\5</code> 滑音，<code>7~</code> 揉弦；
+    开头可以写 <code>♩=120 4/4 音色=拨片</code>；另起一行写 <code>和弦：| E | A |</code> 也会加吉他伴奏
+  </div>
+  <div id="msg"></div>
+  <div class="bar">
+    <button id="play" class="primary">▶ 播放</button>
+    <button id="stop" disabled>■ 停止</button>
+    <button id="wav">导出 WAV</button>
+    <button id="midi">导出 MIDI</button>
+    <button id="compose" title="按她此刻的心情写一段贝斯（贝斯线 + 和弦）">让她写一段</button>
+    <button id="toTab" title="把简谱自动排好指法，写成四线谱（会换掉编辑框里的内容，可以先保存）">转成四线谱</button>
+    <button id="toLyrics" title="把现在编辑框里的这首曲子（音符、节拍、段落）直接交给写词窗口，用硅基流动的模型写歌词">为这首写歌词…</button>
+    <label class="check grow"><input type="checkbox" id="share" checked> 弹给她听</label>
+  </div>
+  <div id="preview" class="pv"></div>
+  <div id="tabWrap">
+    <h3>四线谱（按简谱自动排的指法）<label class="check lab"><input type="checkbox" id="showTab" checked> 显示</label></h3>
+    <div id="tabPv" class="pv"></div>
+  </div>
+  <h3>指板 <span class="lab" id="fbHint">点一下试音，同时把这个音写进上面</span>
+    <span class="grow"></span>
+    <span class="lab">时值</span>
+    <select id="len" title="点指板写进去的音有多长"><option value="0.25">1/4 拍</option><option value="0.5">半拍</option><option value="1" selected>1 拍</option><option value="2">2 拍</option></select>
+    <span class="tabtools" id="tabTools"><button id="addBar" title="在最后一组四线谱后面加一条小节线">| 小节线</button><button id="addRest" title="空出一段（按左边的时值）">空一格</button><button id="newBlock" title="另起一组四线谱">新的一组</button></span>
+  </h3>
+  <div id="fb"></div>
+  <div class="fnum" id="fnum"></div>
+  <script src="jianpu.js"></script>
+  <script src="synth.js"></script>
+</body></html>

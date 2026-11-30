@@ -1,0 +1,14 @@
+{
+  "name": "minori-desktop-pet",
+  "version": "1.0.1",
+  "description": "花里实乃里 Live2D 桌宠（含 3D 舞台）",
+  "main": "main.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pixi-live2d-display": "^0.4.0",
+    "pixi.js": "^6.5.10"
+  },
+  "productName": "实乃里桌宠"
+}

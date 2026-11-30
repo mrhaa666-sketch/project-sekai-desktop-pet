@@ -1,0 +1,239 @@
+/* 未来 · 界面主题（设置、记忆、好感共用）
+ * 安静的灰白底，操作色青绿 #3A7A82（她的眼睛和 Nightcord 的冷色）。 */
+:root {
+  --miku: #8fb7bc;          /* 代表色 */
+  --miku-soft: #eaf6f7;
+  --miku-mist: #f5fafb;
+  --teal: #3a7a82;           /* 主操作色（白字对比度足够） */
+  --teal-deep: #2d636a;
+  --lilac: #aed1d4;
+  --ink: #2d3a3c;
+  --sub: #5e7072;
+  --hint: #6c7f82;
+  --line: #d8eaec;
+  --line-strong: #bfd9dc;
+  --bg: #f9fcfc;
+  --card: #ffffff;
+  --ok: #3d8659;
+  --err: #b23e58;
+  --warn: #3d96a0;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(64, 106, 110, .05), 0 8px 24px rgba(84, 143, 150, .07);
+  --ring: 0 0 0 3px rgba(177, 210, 214, .55);
+  --font: "MiSans", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --font-latin: "Segoe UI Variable Display", "Segoe UI", "Bahnschrift", "Microsoft YaHei UI", sans-serif;
+  accent-color: var(--teal);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; font-family: var(--font); font-size: 13.5px; line-height: 1.55; color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(177, 210, 214, .32) 1px, transparent 1.4px), linear-gradient(180deg, #fbfdfe 0, var(--bg) 220px);
+  background-size: 18px 18px, 100% 100%;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--miku); color: var(--ink); }
+:focus-visible { outline: none; box-shadow: var(--ring); }
+
+/* ---------- 页眉 ---------- */
+.miku-head { display: flex; align-items: center; gap: 12px; }
+.miku-mark {
+  width: 40px; height: 40px; flex: none; border-radius: 13px; display: grid; place-items: center;
+  background: linear-gradient(140deg, #cce9ec 0%, var(--miku) 45%, #89b5ba 100%); color: #fff;
+  box-shadow: 0 4px 12px rgba(84, 143, 150, .25), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.miku-mark svg { width: 24px; height: 24px; }
+.miku-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .5px; color: var(--ink); line-height: 1.25; }
+.miku-kicker { display: block; font-family: var(--font-latin); font-size: 10.5px; font-weight: 600; letter-spacing: 2.4px; text-transform: uppercase; color: var(--teal); opacity: .8; margin-top: 3px; }
+
+/* ---------- 卡片与分区 ---------- */
+.miku-card { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius); padding: 16px 18px 18px; box-shadow: var(--shadow); }
+.miku-card + .miku-card { margin-top: 14px; }
+h2 {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 12px;
+  font-size: 14.5px; font-weight: 700; color: var(--ink); letter-spacing: .4px;
+}
+h2::before {
+  content: ""; width: 7px; height: 16px; flex: none; border-radius: 4px;
+  background: linear-gradient(180deg, var(--miku), var(--teal));
+}
+h2 .miku-h2-note { margin-left: auto; font-size: 11.5px; font-weight: 400; color: var(--hint); letter-spacing: 0; }
+
+/* ---------- 文字 ---------- */
+label { display: block; margin: 12px 0 5px; color: var(--sub); font-size: 12.5px; font-weight: 500; }
+.hint { color: var(--hint); font-size: 12px; line-height: 1.65; margin-top: 6px; }
+.sub { color: var(--sub); }
+
+/* ---------- 输入控件 ---------- */
+input, textarea, select {
+  font: inherit; color: var(--ink); width: 100%; padding: 8px 11px; min-height: 36px;
+  border: 1.5px solid var(--line); border-radius: 10px; background: #fff; outline: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+input::placeholder, textarea::placeholder { color: #9baaac; }
+input:hover:not(:disabled), textarea:hover:not(:disabled), select:hover:not(:disabled) { border-color: var(--line-strong); }
+input:focus, textarea:focus, select:focus { border-color: var(--teal); box-shadow: var(--ring); }
+input:disabled, textarea:disabled, select:disabled { background: #f5f9f9; color: #95a3a4; cursor: not-allowed; }
+textarea { line-height: 1.65; resize: vertical; }
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 32px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23a3477f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+input[type=number] { font-variant-numeric: tabular-nums; }
+input[type=checkbox] { width: 17px; height: 17px; min-height: 0; margin: 0; padding: 0; flex: none; cursor: pointer; accent-color: var(--teal); box-shadow: none; }
+input[type=checkbox]:focus-visible { box-shadow: var(--ring); border-radius: 4px; }
+input[type=range] { -webkit-appearance: none; appearance: none; height: 22px; min-height: 0; padding: 0; border: 0; background: transparent; cursor: pointer; box-shadow: none; }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--miku), #deeef0); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: #fff; border: 2px solid var(--teal); box-shadow: 0 2px 6px rgba(84, 143, 150, .3); transition: transform .12s; }
+input[type=range]:hover::-webkit-slider-thumb { transform: scale(1.1); }
+input[type=range]:focus-visible { box-shadow: none; }
+input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: var(--ring); }
+
+/* ---------- 按钮 ---------- */
+button {
+  font: inherit; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--teal-deep); cursor: pointer; white-space: nowrap;
+  padding: 8px 15px; min-height: 34px; border: 1.5px solid var(--line-strong); border-radius: 10px; background: #fff;
+  transition: background .15s, border-color .15s, color .15s, box-shadow .15s, transform .08s;
+}
+button:hover:not(:disabled) { background: var(--miku-soft); border-color: var(--miku); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button.primary {
+  color: #fff; border-color: transparent;
+  background: linear-gradient(135deg, #74b2b9 0%, var(--teal) 100%);
+  box-shadow: 0 3px 10px rgba(84, 143, 150, .28);
+}
+button.primary:hover:not(:disabled) { background: linear-gradient(135deg, #64a4ab 0%, var(--teal-deep) 100%); border-color: transparent; }
+button.small { padding: 5px 11px; min-height: 30px; font-size: 12px; border-radius: 9px; }
+button.danger { color: var(--err); border-color: #cbe7ea; }
+button.danger:hover:not(:disabled) { background: #fdecef; border-color: #acd4d9; }
+
+/* ---------- 布局工具 ---------- */
+.row { display: flex; gap: 8px; align-items: center; }
+.row > input { flex: 1; min-width: 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 12px; }
+.two > div, .three > div { display: flex; flex-direction: column; justify-content: flex-end; }
+.check {
+  display: flex; align-items: flex-start; gap: 10px; margin: 8px 0 0; padding: 9px 12px; border-radius: 10px;
+  color: var(--ink); font-size: 13px; font-weight: 400; line-height: 1.5; cursor: pointer;
+  background: var(--miku-mist); border: 1.5px solid transparent; transition: border-color .15s, background .15s;
+}
+.check:hover { border-color: var(--line); background: #f0f8f9; }
+.check input { margin-top: 1px; }
+
+/* ---------- 进度条 ---------- */
+progress { appearance: none; -webkit-appearance: none; width: 100%; height: 8px; border: 0; border-radius: 99px; overflow: hidden; background: #e5f1f3; }
+progress::-webkit-progress-bar { background: #e5f1f3; border-radius: 99px; }
+progress::-webkit-progress-value { background: linear-gradient(90deg, var(--miku), var(--teal)); border-radius: 99px; transition: width .2s; }
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cde5e8; border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--miku); background-clip: content-box; }
+
+/* =================================================================
+   设置窗口
+   ================================================================= */
+body.miku-settings { padding: 0; }
+.miku-settings .miku-top {
+  position: sticky; top: 0; z-index: 5; padding: 16px 20px 0;
+  background: linear-gradient(180deg, rgba(249, 252, 252, .97) 0, rgba(249, 252, 252, .97) 82%, rgba(249, 252, 252, 0) 100%);
+  backdrop-filter: blur(6px);
+}
+.miku-nav { display: flex; gap: 6px; overflow-x: auto; padding: 12px 0 12px; scrollbar-width: none; }
+.miku-nav::-webkit-scrollbar { display: none; }
+.miku-nav a {
+  flex: none; padding: 5px 12px; border-radius: 99px; font-size: 12.5px; color: var(--sub); text-decoration: none;
+  background: #fff; border: 1.5px solid var(--line); transition: background .15s, color .15s, border-color .15s;
+}
+.miku-nav a:hover { border-color: var(--miku); color: var(--teal-deep); }
+.miku-nav a.on { background: var(--teal); border-color: var(--teal); color: #fff; }
+.miku-settings main { padding: 2px 20px 18px; }
+.miku-settings section { scroll-margin-top: 112px; }
+.miku-settings .miku-card > .hint:first-of-type { margin-top: -4px; }
+.miku-settings .row + .hint, .miku-settings select + .hint { margin-top: 6px; }
+.miku-settings .miku-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.miku-settings #persona { height: 240px; font-size: 12.5px; }
+.miku-settings .bar {
+  position: sticky; bottom: 0; z-index: 5; display: flex; gap: 8px; align-items: center; justify-content: flex-end;
+  margin: 0; padding: 12px 20px; border-top: 1.5px solid var(--line);
+  background: rgba(251, 253, 254, .94); backdrop-filter: blur(8px);
+}
+.miku-settings #status { flex: 1; min-width: 0; color: var(--sub); font-size: 12.5px; }
+.miku-settings #status.ok { color: var(--ok); }
+.miku-settings #status.err { color: var(--err); }
+.miku-settings #voiceStatus { color: var(--sub); font-size: 12.5px; margin-top: 8px; min-height: 1.4em; }
+.miku-settings #voiceStatus.ok { color: var(--ok); }
+.miku-settings #voiceStatus.err { color: var(--err); }
+.miku-settings #restoreRow { padding: 10px 12px; border-radius: 10px; background: #fdecef; border: 1.5px solid #c9e8eb; }
+.miku-settings label .val { color: var(--teal); font-weight: 600; font-variant-numeric: tabular-nums; }
+.miku-settings .miku-persona-foot { display: flex; align-items: flex-start; gap: 10px; justify-content: space-between; }
+
+/* =================================================================
+   记忆窗口
+   ================================================================= */
+body.miku-memory { padding: 16px 20px 20px; }
+.miku-memory .miku-head { margin-bottom: 14px; }
+.miku-memory .tabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 14px; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); }
+.miku-memory .tab { padding: 6px 16px; border-radius: 9px; cursor: pointer; color: var(--sub); font-size: 13px; transition: background .15s, color .15s; user-select: none; }
+.miku-memory .tab:hover { color: var(--teal-deep); background: var(--miku-mist); }
+.miku-memory .tab.on { background: var(--teal); color: #fff; font-weight: 600; }
+.miku-memory .tab:focus-visible { box-shadow: var(--ring); }
+.miku-memory section.miku-card { margin-bottom: 12px; }
+.miku-memory section .hint:first-child { margin-top: 0; margin-bottom: 10px; }
+.miku-memory textarea { min-height: 60px; }
+.miku-memory #status { min-height: 1.5em; font-size: 12.5px; color: var(--sub); margin: 6px 2px 4px; }
+.miku-memory #status.err { color: var(--err); }
+.miku-memory #status.ok { color: var(--ok); }
+.miku-memory .list { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+.miku-memory .item { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 13px; transition: border-color .15s, box-shadow .15s; }
+.miku-memory .item:hover { border-color: var(--line-strong); box-shadow: 0 4px 14px rgba(84, 143, 150, .07); }
+.miku-memory .item .text { white-space: pre-wrap; line-height: 1.65; word-break: break-word; }
+.miku-memory .item .meta { display: flex; gap: 8px; align-items: center; margin-top: 7px; color: var(--hint); font-size: 11.5px; }
+.miku-memory .item .meta .sp { flex: 1; }
+.miku-memory .item.hit { border-color: var(--miku); background: linear-gradient(0deg, #fff, var(--miku-mist)); }
+.miku-memory .score { color: var(--teal); font-weight: 600; }
+.miku-memory .stale { color: var(--warn); }
+.miku-memory .src { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 13px; display: flex; align-items: center; gap: 10px; }
+.miku-memory .src .name { flex: 1; font-weight: 600; }
+.miku-memory .src .n { color: var(--hint); font-size: 12px; }
+.miku-memory .empty { color: var(--hint); text-align: center; padding: 30px 12px; line-height: 1.9; background: rgba(255, 255, 255, .7); border: 1.5px dashed var(--line-strong); border-radius: 14px; }
+.miku-memory details { margin-top: 4px; }
+.miku-memory summary { cursor: pointer; color: var(--sub); font-size: 12.5px; }
+.miku-memory .chunk { font-size: 12px; color: var(--sub); border-top: 1px dashed var(--line); padding: 6px 0; white-space: pre-wrap; }
+.miku-memory #recall { font-size: 12px; color: var(--sub); background: rgba(255, 255, 255, .8); border: 1.5px dashed var(--line-strong); border-radius: 12px; padding: 9px 12px; margin-top: 12px; line-height: 1.65; }
+.miku-memory #recall:empty { display: none; }
+.miku-memory .miku-foot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
+
+/* =================================================================
+   好感窗口
+   ================================================================= */
+body.miku-affection { padding: 16px 18px 20px; }
+.miku-affection .miku-head { margin-bottom: 14px; }
+.miku-affection .miku-card + .miku-card { margin-top: 12px; }
+.miku-affection .big { display: flex; align-items: baseline; gap: 10px; }
+.miku-affection .big b { font-family: var(--font-latin); font-size: 40px; line-height: 1; font-weight: 700; color: var(--teal); font-variant-numeric: tabular-nums; }
+.miku-affection .big span { color: var(--sub); font-size: 14px; padding: 2px 10px; border-radius: 99px; background: var(--miku-soft); }
+.miku-affection .bar { position: relative; height: 12px; border-radius: 99px; background: #e5f1f3; margin: 14px 0 6px; overflow: hidden; }
+.miku-affection .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg, #cee8eb, var(--miku) 40%, var(--teal)); transition: width .3s; }
+.miku-affection .ticks { position: relative; height: 18px; font-size: 11px; color: var(--hint); }
+.miku-affection .ticks span { position: absolute; transform: translateX(-2px); white-space: nowrap; }
+.miku-affection .row { flex-wrap: wrap; }
+.miku-affection input[type=number] { width: 80px; }
+.miku-affection #mood { font-weight: 600; color: var(--ink); padding: 4px 12px; border-radius: 99px; background: var(--miku-mist); border: 1.5px solid var(--line); }
+.miku-affection .log { display: flex; flex-direction: column; gap: 6px; }
+.miku-affection .log div { background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 11px; display: flex; gap: 10px; font-size: 12.5px; }
+.miku-affection .log .d { width: 34px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.miku-affection .log .up { color: var(--ok); } .miku-affection .log .down { color: var(--err); }
+.miku-affection .log .t { color: var(--hint); white-space: nowrap; }
+.miku-affection .log .r { flex: 1; }
+.miku-affection pre { white-space: pre-wrap; background: var(--miku-mist); border: 1.5px dashed var(--line-strong); border-radius: 10px; padding: 10px 12px; font: 12.5px/1.7 var(--font); color: var(--sub); margin: 0; }
+.miku-affection #ok { color: var(--ok); font-size: 12.5px; }
+.miku-affection .miku-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.miku-affection .miku-grid3 label { margin: 0 0 5px; font-size: 12px; }
+.miku-affection .miku-grid3 input { width: 100%; }

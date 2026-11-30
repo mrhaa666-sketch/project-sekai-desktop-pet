@@ -1,0 +1,22 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('setAPI', {
+  get: () => ipcRenderer.invoke('settings-get'),
+  save: (v) => ipcRenderer.invoke('settings-save', v),
+  test: (v) => ipcRenderer.invoke('settings-test', v),
+  clearHistory: () => ipcRenderer.invoke('history-clear'),
+  voiceTest: (v) => ipcRenderer.invoke('voice-test', v),
+  listModels: (v) => ipcRenderer.invoke('list-models', v),
+  memTest: (v) => ipcRenderer.invoke('mem-test', v),
+  openMemory: () => ipcRenderer.send('open-memory'),
+  openAffection: () => ipcRenderer.send('open-affection'),
+  visionTest: (v) => ipcRenderer.invoke('vision-test', v),
+  paintTest: (v) => ipcRenderer.invoke('paint-test', v),
+  backupExport: (v) => ipcRenderer.invoke('backup-export', v),
+  backupPick: () => ipcRenderer.invoke('backup-pick'),
+  backupRestore: () => ipcRenderer.invoke('backup-restore'),
+  backupOpenFolder: () => ipcRenderer.send('backup-open-folder'),
+  lookNow: () => ipcRenderer.invoke('look-now'),
+  onLookStatus: (cb) => ipcRenderer.on('look-status', (_e, t) => cb(t)),
+  asrTest: (v) => ipcRenderer.invoke('asr-test', v),
+  voiceClearCache: () => ipcRenderer.invoke('voice-clear-cache'),
+});

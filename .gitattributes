@@ -1,0 +1,2 @@
+# The source manifest checks the original bytes across operating systems.
+source/** -text

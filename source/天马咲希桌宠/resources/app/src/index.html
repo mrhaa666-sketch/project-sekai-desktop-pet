@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>咲希</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' file: data: blob:">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; }
+  body { font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; }
+  #stage { position: absolute; inset: 0; }
+  #stage canvas { display: block; }
+  #bubble {
+    position: absolute; left: 0; right: 0; margin: 0 auto; width: fit-content; top: 8px; transform: translateY(6px);
+    max-width: calc(100% - 28px); box-sizing: border-box;
+    padding: 9px 14px; border-radius: 14px;
+    background: rgba(252, 249, 241, 0.96); color: #4f4529;
+    border: 1.5px solid #f0cf4c;
+    box-shadow: 0 3px 12px rgba(103, 84, 27, 0.18);
+    font-size: 14px; line-height: 1.55; letter-spacing: 0.3px;
+    opacity: 0; transition: opacity .25s ease, transform .25s ease;
+    pointer-events: none; white-space: pre-wrap; overflow: visible;
+  }
+  #bubble.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  #bubble::after {
+    content: ""; position: absolute; left: 50%; bottom: -7px; width: 11px; height: 11px;
+    background: rgba(252, 249, 241, 0.96); border-right: 1.5px solid #f0cf4c; border-bottom: 1.5px solid #f0cf4c;
+    transform: translateX(-50%) rotate(45deg);
+  }
+  /* 字很多时稍微缩小，气泡跟着文字自动变高，不出现滚动条 */
+  #bubble.long { font-size: 12.5px; line-height: 1.5; padding: 8px 12px; }
+  #bubble.long .ja { font-size: 11px; }
+  #bubble.notice { border-color: #ffdd44; }
+  #bubble .ja { display: block; margin-top: 4px; font-size: 12px; line-height: 1.5; color: #ae995a; font-family: "Yu Gothic UI", "Meiryo UI", "Noto Sans CJK JP", sans-serif; }
+  #bubble .ja.karaoke .k { color: #ddcfa3; transition: color .12s; }
+  #bubble .ja.karaoke .k.on { color: #a07d15; }
+  #bubble .tag { display: block; font-size: 11px; color: #d4a20f; margin-bottom: 2px; letter-spacing: 1px; }
+  /* 聊天按钮：鼠标移到她身上时出现 */
+  #chatBtn {
+    position: absolute; right: 10px; bottom: 14px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1.5px solid #f0cf4c; background: rgba(252, 249, 241, 0.95); color: #a07d15;
+    display: grid; place-items: center; cursor: pointer; padding: 0;
+    box-shadow: 0 2px 8px rgba(103, 84, 27, 0.18);
+    opacity: 0; transform: scale(.85); transition: opacity .2s, transform .2s; pointer-events: none;
+  }
+  #chatBtn.show { opacity: 1; transform: scale(1); pointer-events: auto; }
+  #chatBtn:hover { background: #fff; color: #886a0f; }
+  /* 聊天输入框 */
+  #chat {
+    position: absolute; left: 8px; right: 8px; bottom: 8px;
+    display: flex; gap: 6px; align-items: center; padding: 6px;
+    background: rgba(252, 249, 241, 0.97); border: 1.5px solid #f0cf4c; border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(103, 84, 27, 0.2);
+    opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; pointer-events: none;
+  }
+  #chat.show { opacity: 1; transform: none; pointer-events: auto; }
+  #chatInput {
+    flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
+    font: inherit; font-size: 13.5px; color: #4f4529; padding: 4px 6px;
+  }
+  #chatInput::placeholder { color: #beaf80; }
+  #chat button { border: 0; background: none; cursor: pointer; padding: 4px; color: #ba9013; display: grid; place-items: center; border-radius: 8px; }
+  #chat button:hover { background: #f7f0dd; }
+  #chat.busy #chatSend { opacity: .35; pointer-events: none; }
+  #chatImg { display: none; position: relative; flex: none; width: 34px; height: 34px; border-radius: 7px; overflow: hidden; cursor: pointer; border: 1.5px solid #ebdeb7; }
+  #chatImg.show { display: block; }
+  #chatImg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #chatImg span { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(79, 69, 41, .45); color: #fff; font-size: 16px; opacity: 0; transition: opacity .15s; }
+  #chatImg:hover span { opacity: 1; }
+  #chat.drag { border-color: #ba9013; background: #fbf4e0; }
+  /* 通话按钮（在聊天按钮上面） */
+  #callBtn {
+    position: absolute; right: 10px; bottom: 54px; width: 34px; height: 34px; border-radius: 50%;
+    border: 1.5px solid #f0cf4c; background: rgba(252, 249, 241, 0.95); color: #a07d15;
+    display: grid; place-items: center; cursor: pointer; padding: 0;
+    box-shadow: 0 2px 8px rgba(103, 84, 27, 0.18);
+    opacity: 0; transform: scale(.85); transition: opacity .2s, transform .2s; pointer-events: none;
+  }
+  #callBtn.show { opacity: 1; transform: scale(1); pointer-events: auto; }
+  #callBtn:hover { background: #fff; color: #886a0f; }
+  /* 通话面板 */
+  #call {
+    position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 8px 9px 9px;
+    background: rgba(252, 249, 241, 0.97); border: 1.5px solid #f0cf4c; border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(103, 84, 27, 0.2); color: #4f4529;
+    opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; pointer-events: none;
+  }
+  #call.show { opacity: 1; transform: none; pointer-events: auto; }
+  #callUser { font-size: 12px; line-height: 1.45; color: #8d7d4b; margin-bottom: 6px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #callUser:empty { display: none; }
+  #callUser.err { color: #b0475a; }
+  #call .top { display: flex; align-items: center; gap: 7px; font-size: 12.5px; margin-bottom: 7px; }
+  #callDot { --lv: 0; width: 9px; height: 9px; border-radius: 50%; background: #d4a20f; flex: none;
+    box-shadow: 0 0 0 calc(var(--lv) * 6px) rgba(200, 164, 55, 0.25); transition: box-shadow .08s; }
+  #call[data-state="capturing"] #callDot { background: #5c9a6e; box-shadow: 0 0 0 calc(var(--lv) * 6px) rgba(92, 154, 110, 0.3); }
+  #call[data-state="recognizing"] #callDot, #call[data-state="thinking"] #callDot { animation: callPulse 1s ease-in-out infinite; }
+  #call[data-state="replying"] #callDot { background: #c98aa8; }
+  #call[data-state="muted"] #callDot, #call[data-state="error"] #callDot { background: #b0475a; box-shadow: none; }
+  @keyframes callPulse { 50% { opacity: .35; } }
+  #callState { flex: 1; min-width: 0; line-height: 1.4; }   /* 提示长的时候换行，不截断 */
+  #call[data-state="error"] #callState { color: #b0475a; cursor: pointer; }
+  #callTime { color: #ae995a; font-variant-numeric: tabular-nums; }
+  #call .btns { display: flex; gap: 6px; }
+  #call button { border: 1.5px solid #ebdeb7; background: #fff; color: #a07d15; border-radius: 10px; height: 32px;
+    display: grid; place-items: center; cursor: pointer; padding: 0 8px; font: inherit; font-size: 12px; }
+  #call button:hover:not(:disabled) { border-color: #cbb77b; }
+  #call button:disabled { opacity: .35; cursor: default; }
+  #call button.on { background: #f7f0dd; border-color: #d4a20f; }
+  #callMute.on { color: #b0475a; }
+  #callPtt { flex: 1; user-select: none; touch-action: none; }
+  #callEnd { background: #b0475a !important; border-color: #b0475a !important; color: #fff !important; width: 40px; }
+</style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="bubble"></div>
+  <button id="chatBtn" title="和她聊天" aria-label="和她聊天">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.3A8 8 0 1 1 21 12z"/></svg>
+  </button>
+  <button id="callBtn" title="语音通话" aria-label="语音通话">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+  </button>
+  <div id="call" data-state="idle">
+    <div id="callUser"></div>
+    <div class="top"><span id="callDot"></span><span id="callState">正在聆听</span><span id="callTime">00:00</span></div>
+    <div class="btns">
+      <button id="callMute" title="麦克风静音" aria-label="麦克风静音">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg>
+      </button>
+      <button id="callPtt" title="按住说话（备用）">按住说话</button>
+      <button id="callStop" title="停止当前回复" aria-label="停止当前回复" disabled>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+      </button>
+      <button id="callEnd" title="结束通话" aria-label="结束通话">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5c5-4.7 13-4.7 18 0l-2.2 2.6-3.4-1.4v-2.6c-2.2-.7-4.6-.7-6.8 0v2.6l-3.4 1.4z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="chat">
+    <div id="chatImg" title="点一下取消这张图片"><img alt=""><span>×</span></div>
+    <input id="chatInput" maxlength="300" placeholder="和她说点什么…" autocomplete="off">
+    <button id="chatPic" title="发图片给她（也可以 Ctrl+V 粘贴、拖到这里）" aria-label="发图片">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 9"/></svg>
+    </button>
+    <input id="chatFile" type="file" accept="image/*" hidden>
+    <button id="chatSend" title="发送（回车）" aria-label="发送">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+    </button>
+    <button id="chatClose" title="收起（Esc）" aria-label="收起">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <script src="lib/live2dcubismcore.min.js"></script>
+  <script src="lib/pixi.min.js"></script>
+  <script src="lib/cubism4.min.js"></script>
+  <script src="motion.js"></script>
+  <script src="lines.js"></script>
+  <script src="renderer.js"></script>
+  <script src="call.js"></script>
+  <script src="plugin-host.js"></script>
+</body>
+</html>

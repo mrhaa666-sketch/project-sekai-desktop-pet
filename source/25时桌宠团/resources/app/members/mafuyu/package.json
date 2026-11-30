@@ -1,0 +1,14 @@
+{
+  "name": "mafuyu-desktop-pet",
+  "version": "2.8.7",
+  "description": "朝比奈真冬 Live2D 桌宠",
+  "main": "main.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pixi-live2d-display": "^0.4.0",
+    "pixi.js": "^6.5.10"
+  },
+  "productName": "真冬桌宠"
+}

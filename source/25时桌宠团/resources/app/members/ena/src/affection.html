@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>绘名桌宠 · 好感（调试）</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<link rel="stylesheet" href="ena-ui.css">
+</head>
+<body class="ena-affection">
+  <div class="ena-head">
+    <div class="ena-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3.2c-5 0-8.8 3.6-8.8 8.2 0 4.4 3.6 7.8 7.6 7.8 1.3 0 2-.8 2-1.7 0-1.3-1.1-1.6-1.1-2.7 0-1 .8-1.6 1.8-1.6h2.2c2.8 0 5.1-2 5.1-4.6 0-3-3.6-5.4-8.8-5.4Z" fill="rgba(255,255,255,.28)"/><circle cx="7.6" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.4" cy="7.2" r="1.1" fill="currentColor" stroke="none"/><path d="m21.2 13.6-5.6 6.2-1.6.3.3-1.6 5.6-6.2a1 1 0 0 1 1.3 1.3Z"/></svg></div>
+    <div><h1 class="ena-title">好感（调试）</h1><span class="ena-kicker">えななん · Affection</span></div>
+  </div>
+  <section class="ena-card">
+    <h2>现在的好感</h2>
+    <div class="big"><b id="val">–</b><span id="band"></span></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="ticks" id="ticks"></div>
+    <div class="hint">这是隐性的数值，绘名自己不会说出来。每次聊天时由聊天模型判断要不要变（大多数时候不变），会影响绘名对你的态度。数值存在 affection.json 里。</div>
+  </section>
+
+  <section class="ena-card">
+    <h2>心情余韵</h2>
+    <div class="row"><span id="mood">–</span><button id="clearMood" class="small">清掉余韵</button></div>
+    <div class="hint">比较强的心情不会马上消失，会随时间慢慢回落；回落之前，待机时脸上会留一点点，聊天时绘名也知道自己还没缓过来。</div>
+  </section>
+
+  <section class="ena-card">
+    <h2>绘名这次会看到的</h2>
+    <pre id="tail"></pre>
+  </section>
+
+  <section class="ena-card">
+    <h2>最近的变化</h2>
+    <div class="log" id="log"></div>
+  </section>
+
+  <section class="ena-card">
+    <h2>调整</h2>
+    <div class="row"><span class="sub">直接改成</span><input id="setVal" type="number" min="0" max="100"><button id="setBtn" class="primary">改</button><button id="openFile">打开文件所在位置</button></div>
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="affectionEnabled"> 开启好感变化</label>
+    <div class="ena-grid3">
+      <div><label for="affectionMaxStep">一次最多变</label><input id="affectionMaxStep" type="number" min="1" max="10"></div>
+      <div><label for="affectionDayCap">一天最多累计变</label><input id="affectionDayCap" type="number" min="1" max="50"></div>
+      <div><label for="moodHalfLife">心情半衰期（分钟）</label><input id="moodHalfLife" type="number" min="1" max="240"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button id="saveCfg" class="primary">保存设置</button><span id="ok"></span></div>
+  </section>
+  <script src="affection.js"></script>
+</body></html>

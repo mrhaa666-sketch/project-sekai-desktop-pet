@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>司桌宠 · 她的记忆</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'">
+<style>
+  :root { --ink: #2f3a52; --sub: #5f6d8c; --line: #ffe6b2; --accent: #ffaa00; --bg: #fff7e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 18px 18px; font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); font-size: 13.5px; }
+  .tabs { display: flex; gap: 6px; border-bottom: 1.5px solid var(--line); margin-bottom: 12px; }
+  .tab { padding: 8px 14px; cursor: pointer; color: var(--sub); border-bottom: 2.5px solid transparent; margin-bottom: -1.5px; }
+  .tab.on { color: #533507; border-bottom-color: var(--accent); font-weight: 600; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  input, textarea { font: inherit; color: var(--ink); padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; outline: none; width: 100%; }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 54px; line-height: 1.55; }
+  button { font: inherit; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #533507; }
+  button.small { padding: 3px 9px; font-size: 12px; }
+  button.danger { color: #b0475a; }
+  .hint { color: #8b97b3; font-size: 11.5px; line-height: 1.6; margin: 6px 0; }
+  #status { min-height: 1.5em; font-size: 12.5px; color: var(--sub); margin: 8px 0 4px; }
+  #status.err { color: #b0475a; } #status.ok { color: #4b8a5f; }
+  .list { margin-top: 8px; display: flex; flex-direction: column; gap: 7px; }
+  .item { background: #fff; border: 1.5px solid #dfe5f1; border-radius: 10px; padding: 9px 11px; }
+  .item .text { white-space: pre-wrap; line-height: 1.6; word-break: break-word; }
+  .item .meta { display: flex; gap: 8px; align-items: center; margin-top: 6px; color: #97a6c2; font-size: 11.5px; }
+  .item .meta .sp { flex: 1; }
+  .item.hit { border-color: var(--accent); }
+  .score { color: #533507; }
+  .stale { color: #c08a3e; }
+  .src { background: #fff; border: 1.5px solid #dfe5f1; border-radius: 10px; padding: 9px 11px; display: flex; align-items: center; gap: 10px; }
+  .src .name { flex: 1; font-weight: 600; }
+  .src .n { color: #97a6c2; font-size: 12px; }
+  .empty { color: #97a6c2; text-align: center; padding: 26px 0; line-height: 1.8; }
+  details { margin-top: 4px; } summary { cursor: pointer; color: var(--sub); font-size: 12.5px; }
+  .chunk { font-size: 12px; color: var(--sub); border-top: 1px dashed #dfe5f1; padding: 5px 0; white-space: pre-wrap; }
+  #recall { font-size: 12px; color: var(--sub); background: #fff; border: 1.5px dashed #dfe5f1; border-radius: 10px; padding: 8px 10px; margin-top: 10px; line-height: 1.6; }
+</style></head>
+<body>
+  <div class="tabs"><div class="tab on" data-k="memory">他记得的事</div><div class="tab" data-k="knowledge">资料库</div></div>
+  <div id="notReady" class="hint" style="display:none"></div>
+
+  <section id="pMemory">
+    <div class="hint">聊天时，他会把关于你的重要的事记下来（喜好、经历、计划、约定）。之后你说到相关的话题，他就会想起来。记错了可以改或删。</div>
+    <div class="row"><input id="q" placeholder="搜索（按意思找，不用一字不差）"><button id="qBtn">搜索</button><button id="qClear" class="small">清除</button></div>
+    <div class="row" style="margin-top:8px"><input id="newMem" placeholder="手动加一条，比如：不吃香菜" maxlength="200"><button id="addMem" class="primary">添加</button></div>
+  </section>
+  <section id="pKnow" style="display:none">
+    <div class="hint">导入 txt / md 文件当作他的资料（比如设定集、剧情整理、你写的笔记）。会切成小段存起来，聊到相关内容时他能查到。同名文件重新导入会替换旧的。</div>
+    <div class="row"><button id="import" class="primary">导入文件…</button><span class="hint" style="margin:0">也可以手动加一段：</span></div>
+    <div class="row" style="margin-top:8px"><textarea id="newKnow" placeholder="一段资料文字"></textarea><button id="addKnow">添加</button></div>
+  </section>
+
+  <div id="status"></div>
+  <div class="list" id="list"></div>
+  <div id="recall"></div>
+  <div class="row" style="margin-top:12px; justify-content:flex-end">
+    <button id="reembed" class="small" title="换了 embedding 模型后用">全部重新计算向量</button>
+    <button id="clearAll" class="small danger">清空这一页</button>
+  </div>
+  <script src="memory.js"></script>
+</body></html>

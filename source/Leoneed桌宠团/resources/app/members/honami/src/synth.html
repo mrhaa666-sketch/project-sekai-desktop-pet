@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>穗波桌宠 · 架子鼓</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; media-src 'self' data: blob:">
+<style>
+  :root { --ink: #4d2a2a; --sub: #85514f; --line: #f0c6c4; --accent: #d9534f; --accent-d: #b83f3c; --brand: #ee6666; --bg: #fff7f6; --hl: #ffe0de; --soft: #ffeceb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 18px 18px; font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); font-size: 13.5px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input, select, textarea { font: inherit; color: var(--ink); padding: 6px 9px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; outline: none; }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  input[type=number] { width: 70px; }
+  input[type=range] { padding: 0; border: 0; accent-color: var(--accent); background: transparent; }
+  #title { flex: 1; min-width: 160px; }
+  #saved { width: 170px; }
+  textarea { width: 100%; height: 120px; resize: vertical; margin-top: 8px; line-height: 1.5; font-size: 14px;
+    font-family: Consolas, "Cascadia Mono", "Microsoft YaHei UI", monospace; white-space: pre; overflow: auto; }
+  button { font: inherit; padding: 6px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.primary { background: var(--brand); border-color: var(--accent); color: #fff; min-width: 84px; font-weight: 600; }
+  button.primary:hover:not(:disabled) { background: var(--accent); }
+  .lab { color: var(--sub); font-size: 12.5px; }
+  .hint { color: #9a6c6a; font-size: 11.5px; line-height: 1.65; margin-top: 6px; }
+  .hint code { background: var(--soft); border-radius: 4px; padding: 0 4px; color: #a53a37; font-family: Consolas, monospace; }
+  #msg { min-height: 1.5em; margin-top: 6px; font-size: 12.5px; color: var(--sub); }
+  #msg.err { color: #b0475a; cursor: pointer; } #msg.ok { color: #3f8a62; }
+  .bar { display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+  .check { display: flex; align-items: center; gap: 5px; color: var(--sub); font-size: 12.5px; cursor: pointer; }
+  .check input { margin: 0; accent-color: var(--accent); }
+  .grow { margin-left: auto; }
+  h3 { font-size: 12.5px; font-weight: 600; color: var(--accent-d); margin: 14px 0 0; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h3 .lab { font-weight: 400; letter-spacing: 0; }
+  .card { background: #fff; border: 1.5px solid #f6d6d4; border-radius: 10px; padding: 8px 10px; margin-top: 8px; }
+  /* 网格 */
+  #gridBox { overflow-x: auto; }
+  #grid { border-collapse: separate; border-spacing: 0; user-select: none; }
+  #grid th { position: sticky; left: 0; background: #fff; z-index: 2; font-weight: 400; font-size: 12px; color: var(--sub); text-align: right; padding: 0 8px 0 2px; white-space: nowrap; cursor: pointer; }
+  #grid th:hover { color: var(--accent-d); }
+  #grid th.used { color: var(--ink); font-weight: 600; }
+  #grid td { width: 22px; min-width: 22px; height: 22px; padding: 0; position: relative; cursor: pointer; border-left: 1px solid #f7e3e2; background: #fffdfd; }
+  #grid td.beat { border-left: 1px solid #e9b9b7; }
+  #grid td.barl { border-left: 2px solid #c98986; }
+  #grid td.alt { background: #fff5f4; }
+  #grid td:hover { background: var(--hl); }
+  #grid td.play { background: #ffd3d0; }
+  #grid td i { position: absolute; inset: 4px; border-radius: 50%; display: block; pointer-events: none; }
+  #grid td.v1 i { background: var(--brand); }
+  #grid td.v2 i { background: var(--accent-d); inset: 3px; box-shadow: 0 0 0 2px #ffb8b4; }
+  #grid td.v3 i { background: #f4b0ad; inset: 7px; }
+  #grid tr.num td { height: 14px; font-size: 9.5px; color: #c08c89; text-align: left; padding-left: 2px; cursor: default; background: transparent; border-left-color: transparent; }
+  #grid tr.num td.barl { border-left-color: transparent; }
+  /* 节拍器 */
+  #met { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  #metBpm { font: 700 26px Consolas, monospace; color: var(--accent-d); min-width: 64px; text-align: center; }
+  #dots { display: flex; gap: 6px; }
+  #dots span { width: 16px; height: 16px; border-radius: 50%; background: #f6dcdb; transition: background .05s, transform .05s; }
+  #dots span.first { border: 2px solid #e9a6a3; }
+  #dots span.on { background: var(--brand); transform: scale(1.2); }
+  #dots span.first.on { background: var(--accent-d); }
+</style></head>
+<body>
+  <div class="row">
+    <input id="title" maxlength="30" placeholder="名字（保存时用）">
+    <select id="saved" title="已保存的鼓谱"><option value="">已保存的鼓谱…</option></select>
+    <button id="save">保存</button>
+    <button id="del" title="删除选中的鼓谱">删除</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <span class="lab">速度 ♩=</span><input id="bpm" type="number" min="30" max="260" step="1">
+    <span class="lab">拍号</span>
+    <select id="sig"><option>4/4</option><option>3/4</option><option>2/4</option><option>5/4</option><option>6/8</option><option>12/8</option></select>
+    <span class="lab">每格</span>
+    <select id="unit"><option value="8">八分</option><option value="16">十六分</option><option value="12">三连音（八分）</option><option value="24">三连音（十六分）</option><option value="32">三十二分</option></select>
+    <span class="lab">鼓组</span>
+    <select id="kit"><option value="原声">原声架子鼓</option><option value="电子">电子鼓</option></select>
+    <span class="lab">摇摆</span><input id="swing" type="range" min="0" max="60" step="5" style="width:90px"><span class="lab" id="swingV"></span>
+    <select id="preset" title="套用一个常用节奏（会换掉现在的鼓谱）"><option value="">套用节奏…</option></select>
+  </div>
+
+  <h3>鼓谱网格 <span class="lab">单击：敲 / 取消　Shift+单击：重音　Alt+单击：轻音（鬼音）　点左边的鼓名：试音</span></h3>
+  <div class="card" id="gridBox"><table id="grid"></table></div>
+  <div class="bar">
+    <button id="addBar">+ 加一小节</button>
+    <button id="dupBar" title="把最后一小节复制一份接在后面">复制最后一小节</button>
+    <button id="delBar">− 删掉最后一小节</button>
+    <button id="clear">清空</button>
+  </div>
+
+  <h3>鼓谱文字 <span class="lab">和上面的网格是同一份，改哪边都行（用网格改时，文字会按标准格式重新排）</span></h3>
+  <textarea id="score" spellcheck="false" wrap="off"></textarea>
+  <div class="hint">
+    一行一个鼓：<code>军鼓|----o-------o---|</code>；<code>-</code> 空，<code>o</code> <code>x</code> 敲，<code>O</code> <code>X</code> 重音，<code>g</code> 轻音，<code>|</code> 小节线；竖着对齐的是同一时刻。
+    开头写 <code>♩=100 4/4 每格=1/16 鼓组=原声 摇摆=0</code>。鼓名：底鼓、军鼓、边击、拍手、踩镲、开镲、踏镲、高嗵、中嗵、落地嗵、吊镲、叮叮镲、镲帽（也可以写 BD SD HH CR 这样的缩写）。空一行可以接着写下一组
+  </div>
+  <div id="msg"></div>
+  <div class="bar">
+    <button id="play" class="primary">▶ 播放</button>
+    <button id="stop" disabled>■ 停止</button>
+    <label class="check"><input type="checkbox" id="loop"> 循环</label>
+    <label class="check"><input type="checkbox" id="countIn"> 预备拍（先响一小节）</label>
+    <label class="check"><input type="checkbox" id="withMet"> 节拍器一起响</label>
+    <button id="wav">导出 WAV</button>
+    <button id="midi">导出 MIDI</button>
+    <button id="compose" title="按她此刻的心情编一段节奏">让她打一段</button>
+    <label class="check grow"><input type="checkbox" id="share" checked> 打给她听</label>
+  </div>
+
+  <h3>节拍器 <span class="lab">可以单独开着练习，也可以和鼓谱一起响（上面的“节拍器一起响”）</span></h3>
+  <div class="card">
+    <div id="met">
+      <button id="metGo" class="primary">▶ 开始</button>
+      <button id="metDown" title="慢一点">−</button><div id="metBpm">100</div><button id="metUp" title="快一点">+</button>
+      <input id="metSlider" type="range" min="30" max="260" step="1" style="width:160px">
+      <button id="tap" title="跟着节奏连点几下，自动算出速度">敲击测速</button>
+      <label class="check"><input type="checkbox" id="metFollow" checked> 跟鼓谱同速</label>
+      <span class="lab">拍数</span><select id="metBeats"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select>
+      <span class="lab">细分</span><select id="metSub"><option value="none">不细分</option><option value="8th">八分</option><option value="triplet">三连音</option><option value="16th">十六分</option></select>
+      <label class="check"><input type="checkbox" id="metAccent" checked> 第一拍重音</label>
+      <span class="lab">音量</span><input id="metVol" type="range" min="0" max="1" step="0.05" value="0.8" style="width:80px">
+      <div id="dots"></div>
+    </div>
+  </div>
+  <script src="drums.js"></script>
+  <script src="synth.js"></script>
+</body></html>

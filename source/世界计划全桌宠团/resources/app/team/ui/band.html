@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>Leo/need · 一起合奏</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:">
+<link rel="stylesheet" href="team.css">
+<style>
+body{display:flex;flex-direction:column;overflow:hidden}
+#top{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+#top .brand{font-weight:700;letter-spacing:.5px;margin-right:6px}
+#top .brand small{color:var(--sub);font-weight:400;margin-left:6px}
+#title{width:220px}
+#top .grow{flex:1}
+#wrap{flex:1;display:flex;min-height:0}
+#left{width:340px;flex:none;border-right:1px solid var(--line);overflow:auto;padding:12px 14px;background:var(--panel)}
+#center{flex:1;min-width:0;display:flex;flex-direction:column}
+#right{width:270px;flex:none;border-left:1px solid var(--line);display:flex;flex-direction:column;background:var(--panel)}
+.tabs{display:flex;gap:4px;margin-bottom:10px}
+.tabs button{flex:1;background:transparent}
+.tabs button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.pane{display:none}.pane.show{display:block}
+.f{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}
+.f label{font-size:12.5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row .f{flex:1;min-width:70px}
+textarea{resize:vertical;width:100%}
+input[type=number]{width:100%}
+.big{width:100%;padding:9px;font-weight:600;margin-top:4px}
+.cfg{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:12.5px;color:var(--sub);line-height:1.8}
+.cfg b{font-weight:600}.cfg .ok{color:var(--ok)}.cfg .no{color:var(--warn)}
+.cfg a{color:var(--accent2);cursor:pointer}
+#trackTable{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
+#trackTable td{padding:3px 2px;border-bottom:1px solid var(--line)}
+#trackTable select{padding:2px 4px;font-size:12px}
+#imgPrev{max-width:100%;max-height:180px;border-radius:8px;display:none;margin:6px 0}
+#fileInfo{font-size:12.5px;color:var(--sub);margin:6px 0;white-space:pre-wrap}
+/* 中间 */
+#songHead{padding:12px 16px 8px;border-bottom:1px solid var(--line)}
+#songHead .t{font-size:17px;font-weight:700}
+#songHead .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--sub)}
+#secBar{display:flex;height:26px;margin-top:9px;border-radius:7px;overflow:hidden;position:relative;cursor:pointer;background:#131726}
+#secBar .sec{display:flex;align-items:center;justify-content:center;font-size:11.5px;color:#fff;overflow:hidden;white-space:nowrap;border-right:1px solid #171b2a}
+#secBar .ph{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px #fff;left:0;display:none;pointer-events:none}
+#tracks{flex:1;overflow:auto;padding:10px 14px}
+#empty{color:var(--sub);text-align:center;margin-top:80px;line-height:2}
+.trk{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:9px;border-left:4px solid var(--c)}
+.trk .h{display:flex;align-items:center;gap:10px}
+.trk .nm{font-weight:600}.trk .rl{font-size:12px;color:var(--sub)}
+.trk .st{font-size:12px;margin-left:4px}
+.trk .st.ok{color:var(--ok)}.trk .st.err{color:var(--err)}.trk .st.warn{color:var(--warn)}
+.trk .sp{flex:1}
+.trk input[type=range]{width:90px;accent-color:var(--c)}
+.trk .ms{padding:2px 8px;font-size:12px}
+.trk .ms.on{background:var(--c);border-color:var(--c);color:#14182a}
+.trk .tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center}
+.trk .tools button,.trk .tools select{padding:3px 9px;font-size:12.5px}
+.trk .ed{display:none;margin-top:8px}
+.trk.open .ed{display:block}
+.trk .ed textarea{height:180px;font:13px/1.5 Consolas,"Cascadia Mono","Microsoft YaHei UI",monospace;white-space:pre;overflow:auto}
+.trk .ed .hint{font-size:11.5px;color:var(--sub);margin-top:3px;line-height:1.6}
+.trk .rev{display:none;margin-top:7px;gap:6px}
+.trk.rv .rev{display:flex}
+.trk .rev input{flex:1}
+#warn{margin:0 14px 8px;font-size:12.5px;color:var(--warn);max-height:90px;overflow:auto;white-space:pre-wrap;display:none}
+/* 底部 */
+#transport{border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel)}
+#time{font:13px Consolas,monospace;color:var(--sub);min-width:96px}
+#seek{flex:1;min-width:140px;height:8px;background:#131726;border-radius:6px;position:relative;cursor:pointer}
+#seek i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:6px;width:0}
+#status{width:100%;font-size:12.5px;color:var(--sub);min-height:18px}
+#status.err{color:var(--err)}#status.ok{color:var(--ok)}
+.check{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--sub);cursor:pointer}
+/* 右边：对话 */
+#right h3{margin:0;padding:12px 14px 6px;font-size:13.5px}
+#talk{flex:1;overflow:auto;padding:4px 12px}
+.tl{display:flex;gap:7px;margin:8px 0;align-items:flex-start;font-size:13px}
+.tl .who{font-size:11.5px;color:var(--sub)}
+.tl .tx{background:var(--panel2);padding:5px 9px;border-radius:4px 10px 10px 10px;margin-top:1px}
+.tl.sys .tx{background:transparent;color:var(--sub);padding:0;font-size:12px}
+#talkFoot{padding:8px 12px;border-top:1px solid var(--line);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+</style></head>
+<body>
+<div id="top">
+  <span class="brand">Leo/need<small>一起合奏</small></span>
+  <input id="title" maxlength="30" placeholder="曲名">
+  <button id="newSong">新的合奏</button>
+  <button id="openSong">打开合奏谱…</button>
+  <button id="saveSong">保存合奏谱</button>
+  <button id="openFolder">打开文件夹</button>
+  <span class="grow"></span>
+  <button id="openGroup">乐队群聊</button>
+</div>
+<div id="wrap">
+  <aside id="left">
+    <div class="tabs"><button data-tab="write" class="sel">让大家写</button><button data-tab="import">拆解谱子</button></div>
+    <div class="pane show" id="pane-write">
+      <div class="f"><label>想写一首什么样的歌（主题、心情、画面）</label><textarea id="w_theme" rows="3" maxlength="300" placeholder="例如：放学后一起回家的路上，想对重要的人说“谢谢你一直在”"></textarea></div>
+      <div class="f"><label>曲风 / 气氛</label><input id="w_style" maxlength="120" placeholder="例如：明亮的青春流行摇滚 / 安静温柔的抒情"></div>
+      <div class="row">
+        <div class="f"><label>速度 ♩</label><input id="w_bpm" type="number" min="50" max="220" placeholder="自动"></div>
+        <div class="f"><label>调</label><select id="w_key"><option value="">自动</option></select></div>
+        <div class="f"><label>拍号</label><select id="w_beats"><option value="4">4/4</option><option value="3">3/4</option></select></div>
+      </div>
+      <div class="row">
+        <div class="f"><label>长度</label><select id="w_len"><option value="short">短（约 16 小节）</option><option value="mid" selected>中（约 30 小节）</option><option value="long">长（约 44 小节）</option></select></div>
+        <div class="f"><label>鼓谱每格</label><select id="w_grid"><option value="16">1/16（细）</option><option value="8">1/8（简单）</option></select></div>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="w_vocal" checked> 一歌来唱</label>
+        <select id="w_lang"><option value="zh">中文歌词</option><option value="ja">日语歌词</option></select>
+      </div>
+      <div class="f" style="margin-top:6px"><label>自己写的歌词（可以不填，留给大家写）</label><textarea id="w_lyrics" rows="4" maxlength="1200" placeholder="一行一句"></textarea></div>
+      <button id="w_go" class="primary big">让大家写一首</button>
+    </div>
+    <div class="pane" id="pane-import">
+      <div class="sub" style="line-height:1.7">可以拆：<b>MIDI</b>（.mid）、<b>MusicXML</b>（.musicxml，打谱软件导出）、<b>简谱 / 六线谱 / 和弦谱的文字</b>、<b>谱子的照片或截图</b>。MIDI 和 MusicXML 在这台电脑上直接拆；文字和图片交给聊天模型拆（图片先用看图模型抄成文字）。</div>
+      <div class="row" style="margin-top:8px"><button id="i_pick">选一份谱子…</button><span class="sub" id="i_name"></span></div>
+      <img id="imgPrev" alt="">
+      <div id="fileInfo"></div>
+      <div id="midiBox" style="display:none">
+        <table id="trackTable"></table>
+        <div class="row">
+          <div class="f"><label>调（1=）</label><select id="i_key"></select></div>
+          <div class="f"><label>速度 ♩</label><input id="i_bpm" type="number" min="50" max="220"></div>
+          <div class="f"><label>拍号</label><select id="i_beats"><option value="4">4/4</option><option value="3">3/4</option><option value="2">2/4</option></select></div>
+        </div>
+        <div class="f"><label>主唱的歌词（一行对一句旋律；不填可以让一歌按旋律写词）</label><textarea id="i_lyrics" rows="4" maxlength="1200"></textarea></div>
+        <div class="row"><label class="check"><input type="checkbox" id="i_autoLyrics" checked> 没填歌词时让一歌写词</label><select id="i_lang"><option value="zh">中文</option><option value="ja">日语</option></select></div>
+        <div class="f"><label>歌词的主题（让一歌写词时用）</label><input id="i_theme" maxlength="200"></div>
+        <button id="i_split" class="primary big">拆成四个声部</button>
+        <div class="sub" style="margin-top:6px;line-height:1.6">没有对应乐器的声部会自动补上：贝斯按和弦弹根音、穗波打基本节奏、一歌和咲希按和弦伴奏。拆完还可以让她们各自重写。</div>
+      </div>
+      <div id="textBox" style="display:none">
+        <div class="f"><label>谱子的文字（图片会先抄成文字放在这里，可以改）</label><textarea id="i_text" rows="9" maxlength="6000" placeholder="把简谱、六线谱、和弦谱贴在这里"></textarea></div>
+        <button id="i_read" style="display:none;width:100%">先用看图模型把图片抄成文字</button>
+        <div class="row" style="margin-top:6px"><label class="check"><input type="checkbox" id="t_vocal" checked> 有旋律就让一歌唱</label><select id="t_lang"><option value="zh">中文</option><option value="ja">日语</option></select></div>
+        <button id="i_llm" class="primary big">交给大家拆</button>
+      </div>
+      <div class="row" style="margin-top:8px"><button id="i_paste" class="ghost">直接贴文字谱…</button></div>
+    </div>
+    <div class="cfg" id="cfg"></div>
+  </aside>
+  <main id="center">
+    <div id="songHead">
+      <div class="t" id="songTitle">还没有合奏谱</div>
+      <div class="chips" id="chips"></div>
+      <div id="secBar"><span class="ph" id="ph"></span></div>
+    </div>
+    <div id="tracks"><div id="empty">在左边让大家写一首，或者拆解一份谱子。<br>一歌：电吉他 + 主唱　咲希：电子琴　穗波：架子鼓　志步：贝斯</div></div>
+    <div id="warn"></div>
+    <div id="transport">
+      <button id="render" class="primary">合成</button>
+      <button id="play" disabled>▶ 播放</button>
+      <button id="stop" disabled>■ 停止</button>
+      <span id="time">0:00 / 0:00</span>
+      <div id="seek"><i id="seekBar"></i></div>
+      <label class="check"><input type="checkbox" id="perform" checked> 桌面上的大家一起演</label>
+      <button id="wav" disabled>导出 WAV</button>
+      <button id="stems" disabled>导出分轨</button>
+      <button id="midi">导出各声部 MIDI</button>
+      <div id="status"></div>
+    </div>
+  </main>
+  <aside id="right">
+    <h3>大家说的话</h3>
+    <div id="talk"></div>
+    <div id="talkFoot"><label class="check"><input type="checkbox" id="chatOn"> 写好、听完时大家聊几句</label><button id="skip" class="ghost">跳过</button></div>
+  </aside>
+</div>
+<script src="band-ui.js"></script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "nightcord-team",
+  "version": "1.0.2",
+  "description": "25时、Nightcord见。五人桌宠团",
+  "main": "team/main.js",
+  "author": "",
+  "license": "ISC",
+  "productName": "25时桌宠团"
+}

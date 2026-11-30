@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>穗波桌宠 · 设置</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; media-src 'self' data: blob:">
+<style>
+  :root { --ink: #6c3636; --sub: #b26a6a; --line: #f4d2d2; --accent: #f36a6a; --bg: #fdf7f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 22px 26px; font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); font-size: 13.5px; }
+  h2 { font-size: 13px; font-weight: 600; color: var(--accent); margin: 22px 0 10px; letter-spacing: 1px; }
+  h2:first-child { margin-top: 0; }
+  label { display: block; margin: 10px 0 4px; color: var(--sub); font-size: 12.5px; }
+  input, textarea { width: 100%; font: inherit; color: var(--ink); padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; outline: none; }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { height: 230px; resize: vertical; line-height: 1.6; font-size: 12.5px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row > input { flex: 1; }
+  .hint { color: #d19a9a; font-size: 11.5px; margin-top: 4px; line-height: 1.5; }
+  button { font: inherit; padding: 7px 14px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover { background: #eb4444; }
+  .bar { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+  #status { flex: 1; align-self: center; color: var(--sub); font-size: 12.5px; }
+  #status.ok { color: #4b8a5f; } #status.err { color: #b0475a; }
+  .small { padding: 4px 10px; font-size: 12px; }
+  select { width: 100%; font: inherit; color: var(--ink); padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; outline: none; }
+  .check { display: flex; align-items: center; gap: 8px; margin: 10px 0 2px; color: var(--ink); font-size: 13px; cursor: pointer; }
+  .check input { width: auto; margin: 0; accent-color: var(--accent); }
+  input[type=range] { padding: 0; border: 0; accent-color: var(--accent); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #voiceStatus { color: var(--sub); font-size: 12.5px; margin-top: 8px; min-height: 1.4em; }
+  #voiceStatus.ok { color: #4b8a5f; } #voiceStatus.err { color: #b0475a; }
+</style></head>
+<body>
+  <h2>称呼</h2>
+  <label for="name">她怎么叫你（最多 12 个字）</label>
+  <input id="name" maxlength="12">
+
+  <h2>聊天模型</h2>
+  <label for="preset">快速填写（选一个平台，会自动填好地址和接口类型）</label>
+  <select id="preset">
+    <option value="">— 选择平台 —</option>
+    <option value="openai|https://api.deepseek.com|deepseek-flash">DeepSeek</option>
+    <option value="openai|https://api.siliconflow.cn/v1|">硅基流动</option>
+    <option value="openai|https://api.moonshot.cn/v1|">Kimi（月之暗面）</option>
+    <option value="openai|https://dashscope.aliyuncs.com/compatible-mode/v1|">通义千问（阿里云百炼）</option>
+    <option value="openai|https://open.bigmodel.cn/api/paas/v4|">智谱 GLM</option>
+    <option value="openai|https://ark.cn-beijing.volces.com/api/v3|">豆包（火山方舟）</option>
+    <option value="openai|https://api.openai.com/v1|">OpenAI</option>
+    <option value="openai|https://openrouter.ai/api/v1|">OpenRouter</option>
+    <option value="anthropic|https://api.anthropic.com|">Claude（Anthropic）</option>
+    <option value="gemini|https://generativelanguage.googleapis.com|">Gemini（Google）</option>
+    <option value="openai|http://localhost:11434/v1|">Ollama（本机，不用密钥）</option>
+    <option value="openai|http://localhost:1234/v1|">LM Studio（本机，不用密钥）</option>
+  </select>
+  <label for="apiType">接口类型</label>
+  <select id="apiType">
+    <option value="">自动判断（按地址）</option>
+    <option value="openai">OpenAI 兼容（大多数平台和中转站）</option>
+    <option value="anthropic">Claude 原生接口</option>
+    <option value="gemini">Gemini 原生接口</option>
+  </select>
+  <label for="apiBase">API 地址</label>
+  <input id="apiBase" placeholder="https://api.deepseek.com">
+  <div class="hint">中转站一般选“OpenAI 兼容”，地址填到 /v1 为止。地址后面带 /chat/completions 也可以。</div>
+  <label for="apiKey">API 密钥</label>
+  <div class="row"><input id="apiKey" type="password" placeholder="sk-…（本机模型可以不填）" autocomplete="off"><button id="showKey" class="small">显示</button></div>
+  <div class="hint">密钥只保存在这台电脑上的设置文件里，只会发给上面填的 API 地址。</div>
+  <label for="model">模型名</label>
+  <div class="row"><input id="model" list="modelList" placeholder="deepseek-flash"><button id="fetchModels" class="small">读取模型列表</button></div>
+  <datalist id="modelList"></datalist>
+  <div class="hint" id="modelHint">不知道填什么，就先填好地址和密钥，点“读取模型列表”，再点输入框选一个。</div>
+  <label for="memoryTurns">记住最近几轮对话（0–50）</label>
+  <div class="row"><input id="memoryTurns" type="number" min="0" max="50"><button id="clear" class="small">清空聊天记录</button></div>
+  <div class="hint" id="histInfo"></div>
+
+  <h2>看图</h2>
+  <div class="hint">聊天框里可以发图片（点图片按钮、Ctrl+V 粘贴、或把图片拖到聊天框上）。先由看图模型把图片描述成文字，再交给她，所以聊天模型不支持图片也没关系。默认用硅基流动，模型名留空会自动挑一个 Qwen 的视觉模型。</div>
+  <label for="visionType">接口类型</label>
+  <select id="visionType"><option value="">自动判断（按地址）</option><option value="openai">OpenAI 兼容</option><option value="anthropic">Claude 原生接口</option><option value="gemini">Gemini 原生接口</option></select>
+  <label for="visionBase">看图 API 地址</label>
+  <input id="visionBase" placeholder="https://api.siliconflow.cn/v1">
+  <label for="visionKey">看图 API 密钥（留空 = 用长期记忆 / 语音识别的密钥）</label>
+  <div class="row"><input id="visionKey" type="password" autocomplete="off"><button id="showVisionKey" class="small">显示</button></div>
+  <label for="visionModel">看图模型（留空自动挑）</label>
+  <input id="visionModel" placeholder="留空自动挑，比如 Qwen 的 VL 模型">
+  <div class="row" style="margin-top:10px"><button id="visionTest">测试看图</button></div>
+  <div id="visionStatus" class="hint"></div>
+
+  <h2>数据备份</h2>
+  <div class="hint">把设置、聊天记录、她的记忆和资料库、好感、保存的曲子打包成一个文件。换电脑、重装时用它恢复。</div>
+  <label class="check"><input type="checkbox" id="backupKeys"> 备份里包含 API 密钥（只在自己的电脑之间用时勾；别把这样的文件发给别人）</label>
+  <label class="check"><input type="checkbox" id="autoBackup"> 每天自动备份一次（不含密钥，保留最近 7 份）</label>
+  <div class="row" style="margin-top:10px"><button id="backupExport">导出备份…</button><button id="backupPick">从备份恢复…</button><button id="backupFolder" class="small">打开自动备份文件夹</button></div>
+  <div id="backupStatus" class="hint"></div>
+  <div class="row" id="restoreRow" style="display:none; margin-top:6px"><button id="backupRestore" class="primary">确定恢复（会覆盖现在的数据并重启）</button><button id="backupCancel" class="small">取消</button></div>
+
+  <h2>主动说话</h2>
+  <label for="idleTalk">待机时自言自语（固定台词，不用聊天模型）</label>
+  <select id="idleTalk"><option value="off">关闭</option><option value="rare">很少（20–40 分钟一句）</option><option value="normal">偶尔（8–16 分钟一句）</option><option value="often">常常（4–8 分钟一句）</option></select>
+  <label class="check"><input type="checkbox" id="proactiveEnabled"> 她会偶尔主动跟我说话（需要聊天模型）</label>
+  <div class="hint">她说完后，点她的气泡或右下角的聊天按钮就能直接回她。好感高时说得多一点，低时少一点；你正在和她聊、或者刚说过话时不会插话。</div>
+  <label for="proactiveRate">多久说一次</label>
+  <select id="proactiveRate"><option value="rare">很少（大约两小时一次）</option><option value="normal">偶尔（大约一小时一次）</option><option value="often">常常（大约半小时一次）</option></select>
+  <label class="check"><input type="checkbox" id="dndFullscreen"> 有程序全屏时（打游戏、看视频、演示）不说话</label>
+  <div class="hint" id="dndStatus"></div>
+  <label class="check"><input type="checkbox" id="quietNight"> 1:30–7:00 不主动闲聊</label>
+  <label class="check"><input type="checkbox" id="nightcord"> 凌晨一点你还没睡时，她提醒一句</label>
+  <div class="two">
+    <div><label for="userBirthday">我的生日（月-日，比如 03-14）</label><input id="userBirthday" placeholder="03-14" maxlength="10"></div>
+    <div><label for="anniversary">纪念日（年-月-日）</label><input id="anniversary" placeholder="2026-05-20" maxlength="12"></div>
+  </div>
+  <div class="hint">生日、纪念日（每年那天，还有每满 100 天）和她自己的生日（8 月 11 日），她会在当天你第一次来到电脑前时说。</div>
+
+  <h2>看屏幕</h2>
+  <label class="check"><input type="checkbox" id="screenLook"> 她主动开口时，偶尔先看一眼我的屏幕再说</label>
+  <div class="hint">聊天时可说“看一下我的屏幕，这里写的是什么？”，也可用下方按钮测试。请先在「看图」配置支持图片的模型。手动请求也会遵守“不看”名单。若打开了 Windows 截图工具，先退出，再切到要看的窗口。</div>
+  <div class="two">
+    <div><label for="screenLookRate">多常看</label>
+      <select id="screenLookRate"><option value="rarely">很少（主动说话时大约 5 次里 1 次）</option><option value="sometimes">有时（大约 3 次里 1 次）</option><option value="often">常常（大约 2 次里 1 次）</option></select></div>
+    <div><label for="screenLookScope">看哪里</label>
+      <select id="screenLookScope"><option value="screen">整个屏幕（她所在的那块）</option><option value="window">只看当前窗口</option></select></div>
+  </div>
+  <label class="check"><input type="checkbox" id="screenLookFallback"> 截图失败时尝试兼容方式（可能短暂停顿）</label>
+  <label for="screenLookBlock">“不看”名单（程序名或窗口标题里有这些字就不看，用逗号隔开）</label>
+  <textarea id="screenLookBlock" style="height:70px"></textarea>
+  <div class="row" style="margin-top:10px"><button id="lookNow">让她看一眼（3 秒后）</button></div>
+  <div id="lookStatus" class="hint"></div>
+
+  <h2>长期记忆（向量存储）</h2>
+  <label class="check"><input type="checkbox" id="memoryEnabled"> 让她记住重要的事，聊到相关话题时想起来</label>
+  <div class="hint">她会把你说过的重要的事（喜好、经历、计划、约定）记下来，算成向量存在这台电脑上。每次聊天前，用你那句话去找最相关的几条，告诉她。需要一个 embedding（文字转向量）的接口，默认用硅基流动的 BAAI/bge-m3。</div>
+  <label for="embBase">embedding 地址（OpenAI 兼容格式）</label>
+  <input id="embBase" placeholder="https://api.siliconflow.cn/v1">
+  <label for="embKey">embedding 密钥（留空 = 用下面“语音识别”的密钥）</label>
+  <div class="row"><input id="embKey" type="password" autocomplete="off" placeholder="和语音识别都用硅基流动的话，这里可以不填"><button id="showEmbKey" class="small">显示</button></div>
+  <div class="two">
+    <div><label for="embModel">embedding 模型</label><input id="embModel" placeholder="BAAI/bge-m3"></div>
+    <div><label for="memoryTopK">每次最多想起几条（1–10）</label><input id="memoryTopK" type="number" min="1" max="10"></div>
+  </div>
+  <div class="row" style="margin-top:10px"><button id="memTest">测试</button><button id="memOpen" class="small">打开“她的记忆”…</button><button id="affOpen" class="small">好感（调试）…</button></div>
+  <div id="memStatus" class="hint"></div>
+
+  <h2>语音（MiniMax，念日语）</h2>
+  <label class="check"><input type="checkbox" id="ttsEnabled"> 开启语音</label>
+  <div class="hint">开启后，聊天模型回复时会同时给出日语，交给 MiniMax 用下面的音色念出来。</div>
+  <label for="ttsBase">平台</label>
+  <select id="ttsBase">
+    <option value="https://api.minimaxi.com">国内（minimaxi.com）</option>
+    <option value="https://api.minimax.io">国际（minimax.io）</option>
+  </select>
+  <label for="ttsKey">MiniMax API 密钥</label>
+  <div class="row"><input id="ttsKey" type="password" autocomplete="off"><button id="showTtsKey" class="small">显示</button></div>
+  <label for="ttsGroupId">Group ID（可选，账号要求时才填）</label>
+  <input id="ttsGroupId" autocomplete="off">
+  <label for="ttsVoiceId">音色 ID</label>
+  <input id="ttsVoiceId" placeholder="在 MiniMax 上做好的音色 ID" autocomplete="off">
+  <div class="two">
+    <div><label for="ttsModel">语音模型</label><input id="ttsModel" placeholder="speech-2.8-hd"></div>
+    <div><label for="jaName">日语里怎么叫你</label><input id="jaName" placeholder="空 = 用上面的称呼"></div>
+  </div>
+  <div class="two">
+    <div><label for="ttsSpeed">语速 <span id="speedVal"></span></label><input id="ttsSpeed" type="range" min="0.5" max="2" step="0.05"></div>
+    <div><label for="volume">音量 <span id="volVal"></span></label><input id="volume" type="range" min="0" max="1" step="0.05"></div>
+  </div>
+  <label class="check"><input type="checkbox" id="ttsEmotion"> 语气跟着心情变（开心、生气、难过时语气不同）</label>
+  <label class="check"><input type="checkbox" id="showJa"> 气泡里同时显示日语</label>
+  <label class="check"><input type="checkbox" id="voiceFixed"> 摸头、提醒这些固定台词也配音（每句只合成一次，之后读缓存）</label>
+  <div class="row" style="margin-top:10px">
+    <button id="voiceTest">试听</button>
+    <button id="voiceClear" class="small">清除语音缓存</button>
+  </div>
+  <div id="voiceStatus"></div>
+  <div class="hint">换了音色后，固定台词会用新音色重新合成；旧缓存可以点“清除语音缓存”删掉。</div>
+
+  <h2>语音通话（语音识别）</h2>
+  <div class="hint">通话时：你说话 → 语音识别 → 聊天模型用日语回答并附中文字幕 → MiniMax 念日语（需要上面“语音”也填好；没填就只显示字幕）。</div>
+  <label for="asrBase">识别 API 地址（OpenAI 兼容格式）</label>
+  <input id="asrBase" placeholder="https://api.siliconflow.cn">
+  <label for="asrKey">识别 API 密钥</label>
+  <div class="row"><input id="asrKey" type="password" autocomplete="off"><button id="showAsrKey" class="small">显示</button></div>
+  <div class="two">
+    <div><label for="asrModel">识别模型</label><input id="asrModel" placeholder="FunAudioLLM/SenseVoiceSmall"></div>
+    <div><label for="asrLang">你说的语言</label>
+      <select id="asrLang"><option value="">自动</option><option value="zh">中文</option><option value="ja">日语</option><option value="en">英语</option></select></div>
+  </div>
+  <div class="two">
+    <div><label for="vadSilenceMs">停顿多久算说完 <span id="silVal"></span></label><input id="vadSilenceMs" type="range" min="400" max="2500" step="100"></div>
+    <div><label for="vadMaxSec">一句最长 <span id="maxVal"></span></label><input id="vadMaxSec" type="range" min="5" max="60" step="1"></div>
+  </div>
+  <label for="vadLevel">说话检测灵敏度</label>
+  <select id="vadLevel"><option value="low">低（环境比较吵时用）</option><option value="normal">普通</option><option value="high">高（说话声音小时用）</option></select>
+  <label class="check"><input type="checkbox" id="callShowJa"> 通话字幕下面显示日语原文</label>
+  <label class="check"><input type="checkbox" id="callKaraoke"> 日语字幕跟着念到的位置亮起来（配音服务给出逐字时间点时才有）</label>
+  <label class="check"><input type="checkbox" id="callStream"> 边想边说（回复写出第一句就开始说，更快）</label>
+  <label class="check"><input type="checkbox" id="bargeIn"> 她说话时，我一开口就打断她（建议戴耳机；开着音箱可能把她自己的声音当成你在说话）</label>
+  <div class="row" style="margin-top:10px"><button id="asrTest">测试识别</button></div>
+  <div id="asrStatus" class="hint"></div>
+  <div class="hint">识别是“说完一句再识别”，不是边说边出字。没打开“开口打断”时，她说话期间不会收你的声音，想打断就点通话面板上的“停止”。录音只用来识别，不会保存。</div>
+
+  <h2>写词（硅基流动）</h2>
+  <div class="hint">右键 → “根据曲子写歌词…”用到这里的设置。只有在写词窗口里点按钮时才会联网；密钥只保存在本机设置文件里，不会写进日志或备份（勾了“备份里包含密钥”除外）。</div>
+  <label for="sfBase">接口地址</label>
+  <input id="sfBase" placeholder="https://api.siliconflow.cn/v1">
+  <label for="sfKey">硅基流动 API 密钥</label>
+  <div class="row"><input id="sfKey" type="password" autocomplete="off" placeholder="sk-…（在 cloud.siliconflow.cn 的 API 密钥页面创建）"><button id="showSfKey" class="small">显示</button></div>
+  <label for="lyricsModel">写词模型（对话模型）</label>
+  <div class="row"><input id="lyricsModel" list="sfChatList" placeholder="先填密钥，再点“读取模型列表”选一个"><button id="sfFetch" class="small">读取模型列表</button></div>
+  <datalist id="sfChatList"></datalist>
+  <label for="lyricsAudioModel">听曲模型（可选，需要模型支持音频输入）</label>
+  <div class="row"><input id="lyricsAudioModel" list="sfAudioList" placeholder="留空 = 只用本地分析，不上传音频"><button id="sfProbe" class="small">检测音频输入</button></div>
+  <datalist id="sfAudioList"></datalist>
+  <div class="hint">普通文本模型听不到音乐。写词时默认在本机分析曲子（节拍、段落、调性、能量），把结果交给写词模型。只有填了听曲模型，并在写词窗口勾选“让模型听一段”时，才会上传几段音频片段。硅基流动官方文档里只有 Qwen3-Omni 系列标注支持音频输入，可以先点“检测音频输入”试一下（会发一段 1 秒静音）。</div>
+  <div class="two">
+    <div><label for="lyricsAsrModel">识别原有歌词用的模型</label>
+      <select id="lyricsAsrModel"><option value="FunAudioLLM/SenseVoiceSmall">FunAudioLLM/SenseVoiceSmall</option><option value="TeleAI/TeleSpeechASR">TeleAI/TeleSpeechASR</option></select></div>
+    <div><label for="lyricsTimeout">每次请求最多等（秒，20–900）</label><input id="lyricsTimeout" type="number" min="20" max="900"></div>
+  </div>
+  <div id="sfStatus" class="hint"></div>
+
+  <h2>人设提示词</h2>
+  <textarea id="persona" spellcheck="false"></textarea>
+  <div class="hint">{name} 会自动换成上面的称呼。回复格式（台词 + 心情 + 动作）会自动接在后面，不用写。
+    <button id="reset" class="small" style="margin-left:6px">恢复默认人设</button></div>
+
+  <div class="bar">
+    <span id="status"></span>
+    <button id="test">测试连接</button>
+    <button id="save" class="primary">保存</button>
+  </div>
+  <script src="settings.js"></script>
+</body></html>

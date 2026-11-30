@@ -1,0 +1,11 @@
+{
+  "id": "toolbox-example",
+  "name": "完整示例：小工具箱",
+  "version": "1.0.0",
+  "description": "演示全部接口：聊天指令（/时间、/骰子、/备忘）、整点报时开关、人物旁的小按钮、插件自己的面板窗口和数据保存。不需要聊天 API 也能用。",
+  "author": "示例",
+  "main": "main.js",
+  "renderer": "renderer.js",
+  "apiVersion": 1,
+  "pets": ["*"]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "mmj-team",
+  "version": "1.0.1",
+  "description": "MORE MORE JUMP! 四人桌宠团：花里实乃里、桐谷遥、桃井爱莉、日野森雫",
+  "main": "team/main.js",
+  "author": "",
+  "license": "ISC",
+  "productName": "MMJ桌宠团"
+}

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>遥桌宠 · 用她的声音翻唱</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:">
+<style>
+  :root { --ink: #324456; --sub: #5b7b9b; --hint: #7592b0; --line: #d1e2f2; --line2: #b7d0e9; --accent: #3487db; --accent-d: #2c78c6; --soft: #ebf2fa; --mist: #f6fafe; --bg: #f4f8fc; --ok: #3f8a62; --err: #b4475a; --warn: #a8732a; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 13.5px/1.6 "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 20px 10px; }
+  .mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(140deg, #73b0ee, var(--accent) 55%, #2369b0); color: #fff; display: grid; place-items: center; font-size: 19px; box-shadow: 0 4px 12px rgba(104, 153, 203,.3); flex: none; }
+  h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .5px; }
+  .sub { color: var(--sub); font-size: 12px; }
+  .api { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--sub); }
+  .pill { padding: 3px 10px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line); white-space: nowrap; }
+  .pill.ok { color: var(--ok); border-color: #bfe0cc; background: #f2faf5; }
+  .pill.bad { color: var(--err); border-color: #efc5ce; background: #fdf2f4; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(380px, 1fr) minmax(400px, 1.1fr); gap: 14px; padding: 4px 20px 18px; }
+  .col { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 2px; }
+  .card { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  h2 { margin: 0 0 10px; font-size: 14.5px; display: flex; align-items: center; gap: 8px; }
+  h2 .no { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--soft); color: var(--accent-d); font-size: 12px; font-weight: 700; }
+  h2 .right { margin-left: auto; font-weight: 400; font-size: 12px; color: var(--hint); }
+  label { display: block; margin: 10px 0 4px; color: var(--sub); font-size: 12.5px; }
+  input, select, textarea { width: 100%; font: inherit; color: var(--ink); padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 9px; background: #fff; outline: none; transition: border-color .15s, box-shadow .15s; }
+  input:hover, select:hover, textarea:hover { border-color: var(--line2); }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(104, 153, 203,.18); }
+  textarea { resize: vertical; line-height: 1.7; }
+  button { font: inherit; font-size: 13px; padding: 7px 14px; border: 1.5px solid var(--line2); border-radius: 9px; background: #fff; color: var(--accent-d); cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s; }
+  button:hover:not(:disabled) { background: var(--soft); border-color: var(--accent); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover:not(:disabled) { background: var(--accent-d); }
+  button.small { padding: 4px 10px; font-size: 12px; }
+  button.danger { color: var(--err); border-color: #efc5ce; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .hint { color: var(--hint); font-size: 12px; line-height: 1.6; margin-top: 6px; }
+  .check { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; font-size: 13px; cursor: pointer; color: var(--ink); }
+  .check input { width: auto; margin: 3px 0 0; accent-color: var(--accent); }
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 11px; background: var(--mist); border: 1.5px solid var(--line); margin-bottom: 10px; }
+  .tabs button { border: 0; background: transparent; color: var(--sub); padding: 5px 14px; border-radius: 8px; }
+  .tabs button.on { background: var(--accent); color: #fff; }
+  .drop { border: 1.5px dashed var(--line2); border-radius: 12px; background: var(--mist); padding: 16px; text-align: center; color: var(--sub); transition: background .15s, border-color .15s; }
+  .drop.over { background: var(--soft); border-color: var(--accent); }
+  .drop b { color: var(--ink); word-break: break-all; }
+  .source-tag { display: inline-block; font-size: 11.5px; padding: 1px 9px; border-radius: 99px; background: var(--soft); color: var(--accent-d); margin-bottom: 6px; }
+  .empty { color: var(--hint); text-align: center; padding: 14px 8px; border: 1.5px dashed var(--line); border-radius: 12px; background: var(--mist); }
+  .msg { min-height: 1.5em; font-size: 12.5px; color: var(--sub); margin-top: 6px; white-space: pre-wrap; }
+  .msg.err { color: var(--err); } .msg.ok { color: var(--ok); } .msg.warn { color: var(--warn); }
+  .prog { display: none; margin-top: 8px; }
+  .prog.on { display: block; }
+  .bar { height: 7px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #73b0ee, var(--accent)); transition: width .2s; }
+  .bar.indef i { width: 35%; animation: slide 1.2s ease-in-out infinite; }
+  @keyframes slide { 0% { margin-left: -35%; } 100% { margin-left: 100%; } }
+  .prog .row { margin-top: 6px; justify-content: space-between; font-size: 12px; color: var(--sub); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .chip { font-size: 12px; padding: 2px 10px; border-radius: 99px; background: var(--mist); border: 1.5px solid var(--line); }
+  .chip b { color: var(--accent-d); }
+  canvas { width: 100%; height: 92px; display: block; border-radius: 10px; background: var(--mist); border: 1.5px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  th { text-align: left; color: var(--sub); font-weight: 600; background: var(--mist); position: sticky; top: 0; }
+  td, th { padding: 5px 6px; border-bottom: 1px solid #eaf1f8; vertical-align: top; }
+  .tbl { max-height: 230px; overflow: auto; border: 1.5px solid var(--line); border-radius: 10px; }
+  .method { font-size: 11.5px; color: var(--hint); background: var(--mist); border-radius: 9px; padding: 8px 10px; margin-top: 8px; line-height: 1.65; }
+  #out { min-height: 260px; font-size: 14px; line-height: 1.85; }
+  .fit { font-size: 12px; margin-top: 8px; max-height: 160px; overflow: auto; border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--mist); display: none; }
+  .fit.on { display: block; }
+  .fit .ok { color: var(--ok); } .fit .off { color: var(--warn); }
+  details summary { cursor: pointer; color: var(--sub); font-weight: 600; }
+  details[open] summary { margin-bottom: 6px; }
+  ::-webkit-scrollbar { width: 9px; height: 9px; } ::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 9px; border: 2px solid transparent; background-clip: content-box; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; overflow: auto; } .col { overflow: visible; } }
+
+  .steps { color: var(--sub); font-size: 12px; }
+  .players { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .players button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  #lyr { min-height: 220px; font-size: 14px; }
+  .slider { display: grid; grid-template-columns: 92px 1fr 46px; gap: 8px; align-items: center; margin-top: 8px; font-size: 12.5px; color: var(--sub); }
+  .slider input { padding: 0; accent-color: var(--accent); }
+  .warnbox { display: none; margin-bottom: 10px; padding: 9px 12px; border-radius: 10px; border: 1.5px solid #efc5ce; background: #fdf2f4; color: var(--err); font-size: 12.5px; }
+  .warnbox.on { display: block; }
+  .stat { font-size: 12px; color: var(--sub); margin-top: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">♫</div>
+  <div><h1>用她的声音翻唱</h1><div class="sub">选一首歌 → 分离出原唱 → 填好歌词 → 她用克隆的音色照着原唱的旋律唱一遍，再和伴奏混在一起</div></div>
+  <div class="api"><span class="pill" id="voicePill">她的声音：检查中…</span><button class="small" id="openSet">设置</button></div>
+</header>
+<main>
+  <div class="col">
+    <div class="warnbox" id="warn"></div>
+    <div class="card">
+      <h2><span class="no">1</span>选一首歌<span class="right" id="fileInfo"></span></h2>
+      <div class="drop" id="drop">把音乐文件拖到这里，或者 <button id="pick" class="small">选择文件…</button><input type="file" id="file" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac,.opus" hidden>
+        <div class="hint">mp3 / wav / flac / ogg / m4a 都可以，最长 8 分钟。人声分离在这台电脑上算，不上传</div></div>
+    </div>
+    <div class="card">
+      <h2><span class="no">2</span>分离人声<span class="right" id="sepInfo"></span></h2>
+      <div class="row"><button class="primary" id="sepBtn" disabled>开始分离</button><button id="cancelBtn" class="danger" disabled>取消</button></div>
+      <div class="hint">用 MDX-Net 人声模型把原唱和伴奏分开。电脑越快越快，一首 4 分钟的歌大约要 2–6 分钟；同一首歌第二次会直接用上次的结果。</div>
+      <div class="prog" id="prog"><div class="bar" id="bar"><i></i></div><div class="row"><span id="progText"></span><span id="progEta"></span></div></div>
+      <div class="players" id="srcPlayers">
+        <button data-play="mix" disabled>▶ 原曲</button><button data-play="inst" disabled>▶ 伴奏</button><button data-play="vocal" disabled>▶ 原唱人声</button>
+      </div>
+      <div class="stat" id="anaInfo"></div>
+    </div>
+    <div class="card">
+      <h2><span class="no">4</span>生成翻唱</h2>
+      <div class="two">
+        <div><label for="octave">音高</label><select id="octave"><option value="auto">自动（按原唱和她的音域选）</option><option value="0">和原唱一样</option><option value="1">升一个八度</option><option value="-1">降一个八度</option></select></div>
+        <div><label for="title">曲名（导出用）</label><input id="title" maxlength="40" placeholder="曲名"></div>
+      </div>
+      <div class="slider"><span>她的人声</span><input type="range" id="vol" min="40" max="160" value="100"><span id="volV">100%</span></div>
+      <div class="slider"><span>混响</span><input type="range" id="wet" min="0" max="40" value="16"><span id="wetV">16%</span></div>
+      <div class="slider"><span>保留一点原唱</span><input type="range" id="keep" min="0" max="40" value="0"><span id="keepV">0%</span></div>
+      <div class="row" style="margin-top:12px"><button class="primary" id="genBtn" disabled>▶ 生成翻唱</button></div>
+      <div class="msg" id="genMsg"></div>
+      <div class="players" id="outPlayers">
+        <button data-play="cover" disabled>▶ 翻唱</button><button data-play="her" disabled>▶ 只听她的人声</button><button data-play="stop">■ 停止</button>
+      </div>
+      <div class="row" style="margin-top:10px"><button id="saveCover" disabled>导出翻唱 WAV…</button><button id="saveVocal" disabled>导出她的人声 WAV…</button></div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card" style="flex:1; display:flex; flex-direction:column">
+      <h2><span class="no">3</span>歌词<span class="right" id="sylInfo"></span></h2>
+      <div class="row">
+        <select id="lang" style="width:auto"><option value="ja">日语歌</option><option value="zh">中文歌</option></select>
+        <button id="asrBtn" disabled title="把分离出来的原唱人声按乐句交给语音识别（硅基流动）">自动识别歌词</button>
+        <button id="kanaBtn" title="用聊天模型把汉字、片假名、英文转成平假名（日语歌必须是假名）">转成假名</button>
+      </div>
+      <textarea id="lyr" spellcheck="false" placeholder="一句一行。日语歌要写成假名（有汉字的话点“转成假名”），中文歌直接写汉字。&#10;例：&#10;きょうも いっしょに うたおう&#10;あしたも ずっと そばに いるよ"></textarea>
+      <div class="hint">日语按假名一拍一个音（ゃゅょ 和前一个字算一拍，ー 是拉长、っ 跟着前一个字）；中文一个字一个音。<br>每一行尽量对应原唱的一句（停顿处换行），对得越准，她唱得越准。识别出来的歌词常有错字，最好对照原词改一改。</div>
+      <div class="msg" id="lyrMsg"></div>
+    </div>
+  </div>
+</main>
+<script src="cover-dsp.js"></script>
+<script src="cover-ui.js"></script>
+</body></html>

@@ -1,0 +1,24 @@
+{
+  "name": "miku-desktop-pet",
+  "version": "1.0.2",
+  "description": "「25时、Nightcord见。」的初音未来 Live2D 桌宠：用复刻音色唱歌词",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@electron/packager": "^20.3.0",
+    "electron": "^33.4.11",
+    "pe-library": "^1.0.1",
+    "playwright": "^1.64.1",
+    "resedit": "^2.0.3"
+  },
+  "dependencies": {
+    "pixi-live2d-display": "^0.4.0",
+    "pixi.js": "^6.5.10"
+  },
+  "productName": "初音未来桌宠"
+}

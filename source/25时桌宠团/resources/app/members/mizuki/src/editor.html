@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>瑞希的视频剪辑</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' file: blob:; img-src 'self' data:">
+<link rel="stylesheet" href="mizuki-ui.css">
+</head><body class="mz-editor">
+<div class="top"><div class="mz-head"><div class="mz-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 11.5 4.6 7.3c-1-.6-2.4.1-2.4 1.3v5.8c0 1.2 1.4 1.9 2.4 1.3L12 11.5Zm0 0 7.4-4.2c1-.6 2.4.1 2.4 1.3v5.8c0 1.2-1.4 1.9-2.4 1.3L12 11.5Z" fill="rgba(255,255,255,.28)"/><circle cx="12" cy="11.5" r="2.1" fill="currentColor" stroke="none"/><path d="m10.6 13.4-2.1 6.4M13.4 13.4l2.1 6.4"/></svg></div><div><h1>瑞希的视频剪辑</h1><div class="sub">先选素材，再告诉我想剪成什么样。</div></div></div><span class="badge">Amia · Video Room</span></div>
+<div class="grid"><div>
+<section class="card"><h2><span class="step">01</span>准备素材</h2><div class="buttons"><button id="import" class="primary">导入视频 / 配乐</button><button id="load">打开工程</button></div><div id="assets" class="sub">还没有素材。支持多个视频和可选配乐。</div><video id="source" controls preload="metadata"></video></section>
+<section class="card"><h2><span class="step">02</span>告诉我你的想法</h2><label for="prompt">剪辑要求</label><textarea id="prompt" rows="6" maxlength="4000" placeholder="例如：取第一个视频的第2至6秒，再接第二个视频的前3秒。竖屏，原声小一点，配上导入的音乐。"></textarea><p class="sub">目前依据素材名称、时长、尺寸和你的描述安排剪辑，不会自动辨认画面中的事件或对白。支持裁切、排序、横竖比例、每段淡入淡出和音量调整。</p><div class="buttons"><button id="generate" class="primary">让瑞希生成方案</button><button id="manual">手动建立方案</button></div><div class="sub" style="margin-top:10px">使用桌宠设置中的聊天模型。只发送素材信息与文字要求，视频在本机处理。</div></section>
+</div><div>
+<section class="card"><h2><span class="step">03</span>看看剪辑方案</h2><div id="empty">生成方案后，可以在这里调整每一个片段。</div><div id="plan" hidden>
+<label for="title">作品名</label><input id="title" maxlength="80"><div class="fields">
+<div><label for="width">宽度</label><input id="width" type="number" min="128" max="1920" step="2"></div><div><label for="height">高度</label><input id="height" type="number" min="128" max="1920" step="2"></div><div><label for="fps">帧率</label><select id="fps"><option>24</option><option>25</option><option selected>30</option><option>60</option></select></div>
+<div><label for="fade">每段淡入淡出 秒</label><input id="fade" type="number" min="0" max="2" step="0.1"></div><div><label for="originalVolume">原声音量 0–2</label><input id="originalVolume" type="number" min="0" max="2" step="0.1"></div><div><label for="musicVolume">配乐音量 0–2</label><input id="musicVolume" type="number" min="0" max="2" step="0.1"></div></div>
+<label for="musicId">背景音乐 短于视频时循环</label><select id="musicId"></select>
+<div id="timeline"><table><thead><tr><th>素材</th><th>起点 秒</th><th>终点 秒</th><th>顺序</th></tr></thead><tbody id="clips"></tbody></table></div><div class="buttons" style="margin-top:10px"><button id="add">添加片段</button><button id="save">保存工程</button></div><div id="duration" style="margin-top:9px"></div>
+<details><summary>查看或编辑 JSON 方案</summary><textarea id="json" rows="8"></textarea><button id="applyJson">应用 JSON</button></details>
+</div></section>
+<section class="card"><div class="footer"><h2><span class="step">04</span>导出作品</h2><div class="buttons"><button id="export" class="primary" disabled>导出 MP4</button><button id="cancel" disabled>取消任务</button></div></div><progress id="progress" value="0" max="1"></progress><div id="status" role="status" aria-live="polite">准备好了就导入素材吧。</div><div id="output"></div><video id="result" controls preload="metadata"></video><button id="reveal" hidden>打开所在文件夹</button></section>
+</div></div><script src="editor.js"></script></body></html>

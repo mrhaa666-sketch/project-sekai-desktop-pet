@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>咲希桌宠 · 电子琴</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; media-src 'self' data: blob:">
+<style>
+  @font-face { font-family: "Noto Music Pet"; src: url("fonts/NotoMusic.woff2") format("woff2"); }
+  :root { --ink: #4a3d14; --sub: #7a6631; --line: #efd98f; --accent: #c99400; --accent-d: #a87b00; --brand: #ffdd44; --brand-d: #ffd21a; --bg: #fffbec; --hl: #fff0b3; --soft: #fff5cc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 18px 18px; font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); font-size: 13.5px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input, select, textarea { font: inherit; color: var(--ink); padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; outline: none; }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  #title { flex: 1; min-width: 160px; }
+  #saved { width: 170px; }
+  textarea { width: 100%; height: 132px; resize: vertical; margin-top: 10px; line-height: 1.6; font-size: 14.5px; letter-spacing: 0.5px;
+    font-family: Consolas, "Cascadia Mono", "Microsoft YaHei UI", monospace; white-space: pre; overflow: auto; }
+  button { font: inherit; padding: 7px 13px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.primary { background: var(--brand); border-color: #ecc53a; color: var(--ink); min-width: 84px; font-weight: 600; }
+  button.primary:hover:not(:disabled) { background: var(--brand-d); border-color: var(--accent); }
+  .lab { color: var(--sub); font-size: 12.5px; }
+  .hint { color: #8a7744; font-size: 11.5px; line-height: 1.65; margin-top: 6px; }
+  .hint code { background: var(--soft); border-radius: 4px; padding: 0 4px; color: #8a6400; font-family: Consolas, monospace; }
+  #msg { min-height: 1.5em; margin-top: 6px; font-size: 12.5px; color: var(--sub); cursor: default; }
+  #msg.err { color: #b0475a; cursor: pointer; } #msg.ok { color: #3f8a62; }
+  .pv { margin-top: 8px; padding: 9px 12px; min-height: 40px; max-height: 110px; overflow: auto; background: #fff; border: 1.5px solid #f3e4ad; border-radius: 10px;
+    font-family: Consolas, "Cascadia Mono", "Microsoft YaHei UI", monospace; font-size: 14px; line-height: 1.6; white-space: pre; color: #b3a274; }
+  .pv .n { color: var(--ink); border-radius: 3px; transition: background .06s; }
+  .pv .n.on { background: var(--brand); color: var(--ink); }
+  .bar { display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+  .check { display: flex; align-items: center; gap: 6px; color: var(--sub); font-size: 12.5px; cursor: pointer; }
+  .check input { margin: 0; accent-color: var(--accent); }
+  .grow { margin-left: auto; }
+  h3 { font-size: 12.5px; font-weight: 600; color: var(--accent-d); margin: 14px 0 0; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h3 .lab { font-weight: 400; letter-spacing: 0; }
+  /* 五线谱 */
+  #staffBox { margin-top: 8px; background: #fff; border: 1.5px solid #f3e4ad; border-radius: 10px; padding: 6px 8px; max-height: 330px; overflow: auto; position: relative; }
+  #staff { display: block; }
+  #staff .g { font-family: "Noto Music Pet"; fill: var(--ink); }
+  #staff .ln { stroke: #5b4c22; stroke-width: 1; }
+  #staff .bl { stroke: #5b4c22; stroke-width: 1.2; }
+  #staff .stem { stroke: var(--ink); stroke-width: 1.25; }
+  #staff .beam { fill: var(--ink); }
+  #staff .head { fill: var(--ink); stroke: var(--ink); stroke-width: 1.2; }
+  #staff .head.open { fill: #fff; stroke-width: 1.6; }
+  #staff .tie { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+  #staff .chord { font: 600 12.5px "Segoe UI", "Microsoft YaHei UI", sans-serif; fill: #8a6400; }
+  #staff .num { font: 700 17px "Times New Roman", Georgia, serif; fill: var(--ink); }
+  #staff .tempo { font: 12px "Microsoft YaHei UI", sans-serif; fill: var(--sub); }
+  #staff .hl { fill: var(--brand); opacity: 0; }
+  #staff .it.on .hl { opacity: .55; }
+  #staff .it.on .head, #staff .it.on .stem { stroke: #8a6400; }
+  #staff .it.on .head:not(.open) { fill: #8a6400; }
+  #staff .ghost { fill: var(--accent); opacity: .45; pointer-events: none; }
+  #staff .hit { fill: transparent; cursor: crosshair; }
+  #ghostTip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 11px; border-radius: 5px; padding: 2px 6px; display: none; white-space: nowrap; }
+  /* 键盘 */
+  #kb { position: relative; height: 96px; margin-top: 8px; user-select: none; }
+  #kb .w { position: absolute; top: 0; height: 96px; border: 1.5px solid #e8d391; border-radius: 0 0 6px 6px; background: #fff; cursor: pointer;
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; font-size: 10.5px; color: #b8a568; }
+  #kb .b { position: absolute; top: 0; height: 58px; background: #4a3d14; border-radius: 0 0 4px 4px; cursor: pointer; z-index: 2; }
+  #kb .w.down, #kb .w.lit { background: var(--hl); } #kb .b.down, #kb .b.lit { background: var(--accent); }
+</style></head>
+<body>
+  <div class="row">
+    <input id="title" maxlength="30" placeholder="曲名（保存时用）">
+    <select id="saved" title="已保存的曲子"><option value="">已保存的曲子…</option></select>
+    <button id="save">保存</button>
+    <button id="del" title="删除选中的曲子">删除</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <span class="lab">音色</span>
+    <select id="tone" title="写进谱子第一行的“音色=…”">
+      <option value="电子琴" selected>电子琴（明亮、可爱）</option>
+      <option value="电钢琴">电钢琴（温柔）</option>
+      <option value="风琴">风琴（温暖、庄重）</option>
+      <option value="合成器">合成器（有活力）</option>
+    </select>
+    <span class="lab" style="margin-left:6px">伴奏</span>
+    <select id="style" title="写进谱子第一行的“伴奏=…”；伴奏按“和弦：”那一行弹">
+      <option value="">跟着音色</option>
+      <option value="流行">流行（低音 + 后半拍和弦）</option>
+      <option value="分解">分解和弦</option>
+      <option value="柱式">柱式和弦</option>
+      <option value="长音">长音铺底</option>
+    </select>
+    <span class="lab" style="margin-left:6px">写入时值</span>
+    <select id="len" title="点键盘或五线谱写进去的音有多长">
+      <option value="0.25">十六分（1/4 拍）</option><option value="0.5">八分（半拍）</option><option value="1" selected>四分（1 拍）</option>
+      <option value="1.5">附点四分</option><option value="2">二分（2 拍）</option><option value="4">全音符（4 拍）</option>
+    </select>
+    <select id="as" title="写成简谱还是音名">
+      <option value="auto">自动（跟着谱子）</option><option value="jianpu">写成简谱</option><option value="name">写成音名（C4…）</option>
+    </select>
+  </div>
+  <textarea id="score" spellcheck="false" wrap="off"></textarea>
+  <div class="hint">
+    <b>简谱</b>：<code>1</code>–<code>7</code> 是音，<code>0</code> 休止，<code>-</code> 延长一拍；高八度加 <code>'</code>，低八度加 <code>,</code>；升降号写在前面 <code>#4</code> <code>b7</code>；
+    <code>_</code> 半拍，<code>.</code> 附点；<code>[1 3 5]</code> 几个音一起按；<code>|</code> 小节线。
+    <b>音名</b>（照着五线谱写）：<code>C4</code> 是中央 C，<code>F#4</code> <code>Bb3</code>，时值写法一样。
+    开头写 <code>1=D 4/4 ♩=120 音色=电子琴 伴奏=流行</code>；另起一行写 <code>和弦：| D | A | Bm | G |</code> 会自动加左手低音和右手和弦；<code>//</code> 后面是注释
+  </div>
+  <div id="msg"></div>
+  <div class="bar">
+    <button id="play" class="primary">▶ 播放</button>
+    <button id="stop" disabled>■ 停止</button>
+    <button id="wav">导出 WAV</button>
+    <button id="midi">导出 MIDI</button>
+    <button id="xml" title="导出成 MusicXML 五线谱文件，可以用 MuseScore 等打谱软件打开、打印">导出五线谱</button>
+    <button id="compose" title="按她此刻的心情写一首（旋律 + 和弦）">让她写一首</button>
+    <button id="toLyrics" title="把现在编辑框里的这首曲子（音符、节拍、段落）直接交给写词窗口，用硅基流动的模型写歌词">为这首写歌词…</button>
+    <label class="check grow"><input type="checkbox" id="share" checked> 弹给她听</label>
+  </div>
+  <div id="preview" class="pv"></div>
+  <h3>五线谱 <span class="lab">在谱表上点一下，就把那个音写进上面（按上面选的时值）</span><span class="grow"></span><label class="check lab"><input type="checkbox" id="showStaff" checked> 显示</label></h3>
+  <div id="staffBox"><svg id="staff" xmlns="http://www.w3.org/2000/svg"></svg><div id="ghostTip"></div></div>
+  <h3>键盘 <span class="lab">点一下试音，同时把这个音写进上面</span></h3>
+  <div id="kb"></div>
+  <script src="jianpu.js"></script>
+  <script src="staff.js"></script>
+  <script src="synth.js"></script>
+</body></html>

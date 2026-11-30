@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>25时 · 一起做 MV</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: file:; worker-src 'self'; connect-src 'self' blob: data:">
+<link rel="stylesheet" href="team.css">
+<style>
+body{display:flex;flex-direction:column;overflow:hidden}
+#top{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+#top h1{font-size:17px;margin:0;flex:none}
+#pills{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.pill{font-size:12px;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--sub)}
+.pill.ok{border-color:#3f6e5c;color:var(--ok)}.pill.bad{border-color:#7a4552;color:var(--err)}.pill.warn{border-color:#76603a;color:var(--warn)}
+#wrap{flex:1;display:flex;min-height:0}
+#form{width:300px;flex:none;border-right:1px solid var(--line);padding:14px 16px;overflow:auto;display:flex;flex-direction:column;gap:9px}
+#form .f{display:flex;flex-direction:column;gap:3px}
+#form textarea{height:90px;resize:vertical}
+.modes{display:flex;flex-direction:column;gap:6px}
+.modes label{display:flex;gap:7px;align-items:flex-start;color:var(--text);font-size:13px;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:7px 9px}
+.modes label small{display:block;color:var(--sub);font-size:11.5px}
+#flow{flex:1;overflow:auto;padding:14px 18px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.step.run{border-color:var(--accent)}
+.step.done{border-color:#3f6e5c}
+.step.fail{border-color:#7a4552}
+.step.skip{opacity:.6}
+.sh{display:flex;align-items:center;gap:10px}
+.sh .t{flex:1}
+.sh .t b{font-size:14.5px}
+.sh .st{font-size:12.5px;color:var(--sub)}
+.step.run .st{color:var(--accent2)}.step.done .st{color:var(--ok)}.step.fail .st{color:var(--err)}
+.bar{height:4px;background:#2f2b40;border-radius:3px;margin-top:8px;overflow:hidden;display:none}
+.step.run .bar{display:block}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.res{margin-top:10px;display:none}
+.step.done .res,.step.fail .res,.step.wait .res{display:block}
+.res audio,.res video{width:100%;margin-top:4px}
+.res video{max-height:360px;background:#000;border-radius:8px}
+.res textarea{width:100%;height:180px;resize:vertical}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.imgs figure{margin:0;position:relative}
+.imgs img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;display:block;background:#111}
+.imgs figcaption{font-size:11.5px;color:var(--sub);margin-top:2px;display:flex;justify-content:space-between;gap:4px}
+.imgs figcaption a{color:var(--accent2);cursor:pointer;white-space:nowrap}
+.acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.acts:empty{display:none}
+.note{font-size:12.5px;color:var(--sub);margin-top:6px;white-space:pre-wrap}
+.note.err{color:var(--err)}.note.warn{color:var(--warn)}
+.talkc{margin:-4px 0 12px 22px;padding:8px 12px;border-left:3px solid var(--line);border-radius:0 10px 10px 0;background:rgba(138,127,194,.06)}
+.talkc.on{border-left-color:var(--accent);background:rgba(138,127,194,.13)}
+.talkc.done{border-left-color:#5a5278}
+.talkc .th{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--sub)}
+.talkc .ti{color:var(--accent2);font-weight:600}
+.talkc .ts{flex:1}
+.talkc .tskip{padding:2px 9px;font-size:12px}
+.tline{display:flex;gap:8px;margin-top:7px;align-items:flex-start}
+.tline .tw{font-size:12px;color:var(--sub)}
+.tline .tt{background:var(--panel2);padding:4px 10px;border-radius:3px 10px 10px 10px;margin-top:1px;font-size:13.5px}
+#talk{height:70px;flex:none;border-top:1px solid var(--line);overflow:auto;padding:8px 18px;font-size:13px}
+#talk .l{display:flex;gap:8px;align-items:center;margin:3px 0}
+#talk .l b{font-weight:600}
+</style></head>
+<body>
+<div id="top"><h1>一起做 MV</h1><div id="pills"></div><button id="folder" disabled>打开素材文件夹</button><button id="toGroup">群聊</button></div>
+<div id="wrap">
+  <div id="form">
+    <div class="f"><label>想做一首什么样的歌（主题、心情、画面都可以）</label><textarea id="theme" maxlength="400" placeholder="比如：凌晨一点，一个人走在下过雨的街上，想起还没说出口的话。安静，但最后有一点点希望。"></textarea></div>
+    <div class="f"><label>曲风、乐器（给奏的）</label><input id="musicStyle" maxlength="120" placeholder="比如：钢琴和弦乐为主的抒情慢歌，有一点电子音色"></div>
+    <div class="f"><label>长度 <b id="secVal">1:30</b></label><input id="seconds" type="range" min="60" max="180" step="10" value="90"></div>
+    <div class="f"><label>歌词语言（给真冬的）</label><select id="language"><option value="zh">中文</option><option value="ja">日语</option><option value="zh-ja">中文为主，副歌夹一点日语</option></select></div>
+    <div class="f"><label>画风（给绘名的）</label><input id="artStyle" maxlength="60" placeholder="比如：日系插画，冷色调，细腻的光影"></div>
+    <div class="f"><label>画面数量</label><select id="count"><option>4</option><option selected>5</option><option>6</option></select></div>
+    <div class="modes">
+      <label><input type="radio" name="mode" value="step" checked><span>每一步停下来确认<small>每个人做完先给你看，可以“继续”或“重做这一步”，也可以自己改歌词、换素材</small></span></label>
+      <label><input type="radio" name="mode" value="auto"><span>一键自动做完<small>从作曲到导出一口气做完，中途出错才会停下来问你</small></span></label>
+    </div>
+    <label style="display:flex;gap:7px;align-items:flex-start;color:var(--text);font-size:13px"><input type="checkbox" id="talkOn" checked><span>做的时候让大家交流<small style="display:block;color:var(--sub);font-size:11.5px">开工先碰个头，每一步做完由做完的人和接手的人交接几句（会在桌面上说出来），最后一起看成片。说的内容会交给下一步的人参考。会多用一点聊天模型和语音。</small></span></label>
+    <button id="start" class="primary">开始</button>
+    <button id="stopAll" disabled>停止</button>
+    <div class="note" id="formMsg"></div>
+    <div class="note">所有素材（伴奏、歌词、画面、成曲、MV）都会存在“视频 / 25时MV”文件夹里。只有点“开始”之后才会调用各个模型的接口。</div>
+  </div>
+  <div id="flow"></div>
+</div>
+<div id="talk"></div>
+<script src="w/mafuyu/lyrics-analysis.js"></script>
+<script src="mv-ui.js"></script>
+</body></html>

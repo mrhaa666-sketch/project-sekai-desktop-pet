@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>一歌桌宠 · 根据曲子写歌词</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:">
+<style>
+  :root { --ink: #304958; --sub: #57839f; --hint: #729ab3; --line: #cfe6f4; --line2: #b4d7ec; --accent: #2b9ee4; --accent-d: #2389cf; --soft: #eaf4fb; --mist: #f6fbfe; --bg: #f4f9fc; --ok: #3f8a62; --err: #b4475a; --warn: #a8732a; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font: 13.5px/1.6 "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif; color: var(--ink); background: var(--bg); display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 20px 10px; }
+  .mark { width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(140deg, #6cc4f5, var(--accent) 55%, #1b78b8); color: #fff; display: grid; place-items: center; font-size: 19px; box-shadow: 0 4px 12px rgba(99,166,208,.3); flex: none; }
+  h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: .5px; }
+  .sub { color: var(--sub); font-size: 12px; }
+  .api { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--sub); }
+  .pill { padding: 3px 10px; border-radius: 99px; background: #fff; border: 1.5px solid var(--line); white-space: nowrap; }
+  .pill.ok { color: var(--ok); border-color: #bfe0cc; background: #f2faf5; }
+  .pill.bad { color: var(--err); border-color: #efc5ce; background: #fdf2f4; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(380px, 1fr) minmax(400px, 1.1fr); gap: 14px; padding: 4px 20px 18px; }
+  .col { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 2px; }
+  .card { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  h2 { margin: 0 0 10px; font-size: 14.5px; display: flex; align-items: center; gap: 8px; }
+  h2 .no { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--soft); color: var(--accent-d); font-size: 12px; font-weight: 700; }
+  h2 .right { margin-left: auto; font-weight: 400; font-size: 12px; color: var(--hint); }
+  label { display: block; margin: 10px 0 4px; color: var(--sub); font-size: 12.5px; }
+  input, select, textarea { width: 100%; font: inherit; color: var(--ink); padding: 7px 10px; border: 1.5px solid var(--line); border-radius: 9px; background: #fff; outline: none; transition: border-color .15s, box-shadow .15s; }
+  input:hover, select:hover, textarea:hover { border-color: var(--line2); }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99,166,208,.18); }
+  textarea { resize: vertical; line-height: 1.7; }
+  button { font: inherit; font-size: 13px; padding: 7px 14px; border: 1.5px solid var(--line2); border-radius: 9px; background: #fff; color: var(--accent-d); cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s; }
+  button:hover:not(:disabled) { background: var(--soft); border-color: var(--accent); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary:hover:not(:disabled) { background: var(--accent-d); }
+  button.small { padding: 4px 10px; font-size: 12px; }
+  button.danger { color: var(--err); border-color: #efc5ce; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .hint { color: var(--hint); font-size: 12px; line-height: 1.6; margin-top: 6px; }
+  .check { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; font-size: 13px; cursor: pointer; color: var(--ink); }
+  .check input { width: auto; margin: 3px 0 0; accent-color: var(--accent); }
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 11px; background: var(--mist); border: 1.5px solid var(--line); margin-bottom: 10px; }
+  .tabs button { border: 0; background: transparent; color: var(--sub); padding: 5px 14px; border-radius: 8px; }
+  .tabs button.on { background: var(--accent); color: #fff; }
+  .drop { border: 1.5px dashed var(--line2); border-radius: 12px; background: var(--mist); padding: 16px; text-align: center; color: var(--sub); transition: background .15s, border-color .15s; }
+  .drop.over { background: var(--soft); border-color: var(--accent); }
+  .drop b { color: var(--ink); word-break: break-all; }
+  .source-tag { display: inline-block; font-size: 11.5px; padding: 1px 9px; border-radius: 99px; background: var(--soft); color: var(--accent-d); margin-bottom: 6px; }
+  .empty { color: var(--hint); text-align: center; padding: 14px 8px; border: 1.5px dashed var(--line); border-radius: 12px; background: var(--mist); }
+  .msg { min-height: 1.5em; font-size: 12.5px; color: var(--sub); margin-top: 6px; white-space: pre-wrap; }
+  .msg.err { color: var(--err); } .msg.ok { color: var(--ok); } .msg.warn { color: var(--warn); }
+  .prog { display: none; margin-top: 8px; }
+  .prog.on { display: block; }
+  .bar { height: 7px; border-radius: 99px; background: var(--soft); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #6cc4f5, var(--accent)); transition: width .2s; }
+  .bar.indef i { width: 35%; animation: slide 1.2s ease-in-out infinite; }
+  @keyframes slide { 0% { margin-left: -35%; } 100% { margin-left: 100%; } }
+  .prog .row { margin-top: 6px; justify-content: space-between; font-size: 12px; color: var(--sub); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .chip { font-size: 12px; padding: 2px 10px; border-radius: 99px; background: var(--mist); border: 1.5px solid var(--line); }
+  .chip b { color: var(--accent-d); }
+  canvas { width: 100%; height: 92px; display: block; border-radius: 10px; background: var(--mist); border: 1.5px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  th { text-align: left; color: var(--sub); font-weight: 600; background: var(--mist); position: sticky; top: 0; }
+  td, th { padding: 5px 6px; border-bottom: 1px solid #e9f3f9; vertical-align: top; }
+  .tbl { max-height: 230px; overflow: auto; border: 1.5px solid var(--line); border-radius: 10px; }
+  .method { font-size: 11.5px; color: var(--hint); background: var(--mist); border-radius: 9px; padding: 8px 10px; margin-top: 8px; line-height: 1.65; }
+  #out { min-height: 260px; font-size: 14px; line-height: 1.85; }
+  .fit { font-size: 12px; margin-top: 8px; max-height: 160px; overflow: auto; border: 1.5px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--mist); display: none; }
+  .fit.on { display: block; }
+  .fit .ok { color: var(--ok); } .fit .off { color: var(--warn); }
+  details summary { cursor: pointer; color: var(--sub); font-weight: 600; }
+  details[open] summary { margin-bottom: 6px; }
+  ::-webkit-scrollbar { width: 9px; height: 9px; } ::-webkit-scrollbar-thumb { background: var(--line2); border-radius: 9px; border: 2px solid transparent; background-clip: content-box; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; overflow: auto; } .col { overflow: visible; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">♪</div>
+  <div><h1>根据曲子写歌词</h1><div class="sub">选一首曲子 → 分析节奏和段落 → 用硅基流动的模型写原创歌词</div></div>
+  <div class="api"><span id="apiPill" class="pill">读取设置中…</span><button id="openSettings" class="small">设置</button></div>
+</header>
+<main>
+  <div class="col">
+    <section class="card">
+      <h2><span class="no">1</span>曲子</h2>
+      <div class="tabs" role="tablist"><button id="tabFile" class="on" role="tab">导入音乐文件</button><button id="tabSynth" role="tab">合成器作品</button></div>
+
+      <div id="paneFile">
+        <div class="drop" id="drop">
+          <div id="fileInfo">把音乐文件拖到这里，或者</div>
+          <div class="row" style="justify-content:center;margin-top:8px"><button id="pick" class="primary">选择音乐文件…</button><button id="analyze" disabled>分析曲子</button></div>
+          <input id="file" type="file" accept=".mp3,.wav,.flac,.ogg,.oga,.m4a,.aac,.opus,.webm,audio/*" hidden>
+        </div>
+        <div class="hint">支持 mp3 / wav / flac / ogg / m4a / aac / opus。本地分析：单个文件不超过 100MB、时长 8 秒到 15 分钟。选择文件和分析都只在这台电脑上进行，不会上传。</div>
+      </div>
+
+      <div id="paneSynth" hidden>
+        <div id="synthBox" class="empty">还没有合成器作品。<br>在合成器里点“为这首写歌词…”，或者打开合成器后点下面的按钮读取当前作品。</div>
+        <div class="row" style="margin-top:8px"><button id="readSynth">读取合成器当前作品</button></div>
+        <div class="hint">合成器作品直接使用谱子里的真实数据（调号、拍号、速度、每个音的拍点和时值、乐句和段落标注），不重新作曲、不改动你的谱子。</div>
+      </div>
+
+      <div class="prog" id="anaProg"><div class="bar"><i id="anaBar"></i></div><div class="row"><span id="anaStage"></span><button id="anaCancel" class="small danger">取消</button></div></div>
+      <div class="msg" id="anaMsg"></div>
+    </section>
+
+    <section class="card" id="resultCard" hidden>
+      <h2><span class="no">2</span>分析结果<span class="right" id="resultSrc"></span></h2>
+      <div class="chips" id="chips"></div>
+      <canvas id="viz" width="900" height="184"></canvas>
+      <div class="tbl"><table id="tbl"></table></div>
+      <div class="method" id="method"></div>
+      <div id="listenBox">
+        <label class="check"><input type="checkbox" id="listen"> <span>让听曲模型直接听一段（会把副歌、主歌等最多 3 个片段、共约 45 秒的音频上传到硅基流动）<br><span class="hint" id="listenHint"></span></span></label>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="card">
+      <h2><span class="no">3</span>写词要求</h2>
+      <label for="theme">主题</label>
+      <input id="theme" maxlength="200" placeholder="比如：深夜一个人走回家，想说的话还是没说出口">
+      <div class="two">
+        <div><label for="language">语言</label>
+          <select id="language"><option value="zh">简体中文</option><option value="ja">日语</option><option value="en">英语</option><option value="zh-ja">中文为主，夹少量日语</option></select></div>
+        <div><label for="style">风格</label><input id="style" list="styles" maxlength="120" placeholder="比如：抒情、清冷"></div>
+      </div>
+      <datalist id="styles"><option value="抒情、清冷"><option value="摇滚、有力"><option value="电子、迷幻"><option value="民谣、温暖"><option value="Vocaloid 风、意象密集"><option value="治愈、轻快"></datalist>
+      <label for="extra">补充要求（可选）</label>
+      <input id="extra" maxlength="300" placeholder="比如：副歌重复一句标题；避免出现“梦想”这个词">
+      <label class="check"><input type="checkbox" id="ichika"> 参考一歌的写词笔触（直率、温柔、向前看）</label>
+      <div class="row" style="margin-top:12px"><button id="gen" class="primary" disabled>生成歌词</button><button id="genCancel" class="danger" disabled>取消</button><span class="hint" id="genHint">先选曲子并完成分析</span></div>
+      <div class="prog" id="genProg"><div class="bar indef" id="genBarWrap"><i></i></div><div class="row"><span id="genStage"></span><span id="genTime"></span></div></div>
+      <div class="msg" id="genMsg"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">4</span>歌词<span class="right" id="outMeta"></span></h2>
+      <textarea id="out" spellcheck="false" placeholder="生成的歌词会出现在这里，可以直接修改。"></textarea>
+      <div class="fit" id="fit"></div>
+      <div class="row" style="margin-top:10px"><button id="copy" disabled>复制</button><button id="save" disabled>保存为文本…</button><button id="checkFit" disabled>对照节奏检查字数</button></div>
+      <div class="msg" id="outMsg"></div>
+    </section>
+
+    <section class="card">
+      <details id="asrBox">
+        <summary>识别原有歌词（辅助功能，和写新歌词无关）</summary>
+        <div class="hint">把导入的整个音乐文件上传给硅基流动的语音识别模型（设置里选择），识别里面原本唱的词。伴奏较响时准确度会明显下降；识别结果只用来参考，不会自动用于写新歌词。限制：文件不超过 50MB、时长不超过 1 小时。</div>
+        <div class="row" style="margin-top:8px"><button id="asr" disabled>识别这首的原有歌词</button><button id="asrCancel" class="danger" disabled>取消</button><span class="hint" id="asrState"></span></div>
+        <textarea id="asrOut" rows="6" style="margin-top:8px" placeholder="识别结果"></textarea>
+        <div class="row" style="margin-top:8px"><button id="asrCopy" class="small" disabled>复制</button><button id="asrSave" class="small" disabled>保存为文本…</button></div>
+        <div class="msg" id="asrMsg"></div>
+      </details>
+    </section>
+  </div>
+</main>
+<script src="jianpu.js"></script>
+<script src="lyrics-analysis.js"></script>
+<script src="lyrics-ui.js"></script>
+</body></html>

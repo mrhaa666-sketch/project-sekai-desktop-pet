@@ -1,0 +1,14 @@
+{
+  "name": "saki-desktop-pet",
+  "version": "1.0.2",
+  "description": "天马咲希 Live2D 桌宠",
+  "main": "main.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pixi-live2d-display": "^0.4.0",
+    "pixi.js": "^6.5.10"
+  },
+  "productName": "咲希桌宠"
+}

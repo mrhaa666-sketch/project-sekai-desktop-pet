@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>未来桌宠 · 好感（调试）</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<link rel="stylesheet" href="miku-ui.css">
+</head>
+<body class="miku-affection">
+  <div class="miku-head">
+    <div class="miku-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="rgba(255,255,255,.28)"/><circle cx="17.5" cy="16" r="2.5" fill="rgba(255,255,255,.28)"/></svg></div>
+    <div><h1 class="miku-title">好感（调试）</h1><span class="miku-kicker">Miku · Affection</span></div>
+  </div>
+  <section class="miku-card">
+    <h2>现在的好感</h2>
+    <div class="big"><b id="val">–</b><span id="band"></span></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="ticks" id="ticks"></div>
+    <div class="hint">这是隐性的数值，未来自己不会说出来。每次聊天时由聊天模型判断要不要变（大多数时候不变），会影响未来对你的态度。数值存在 affection.json 里。</div>
+  </section>
+
+  <section class="miku-card">
+    <h2>心情余韵</h2>
+    <div class="row"><span id="mood">–</span><button id="clearMood" class="small">清掉余韵</button></div>
+    <div class="hint">比较强的心情不会马上消失，会随时间慢慢回落；回落之前，待机时脸上会留一点点，聊天时未来也知道自己还没缓过来。</div>
+  </section>
+
+  <section class="miku-card">
+    <h2>未来这次会看到的</h2>
+    <pre id="tail"></pre>
+  </section>
+
+  <section class="miku-card">
+    <h2>最近的变化</h2>
+    <div class="log" id="log"></div>
+  </section>
+
+  <section class="miku-card">
+    <h2>调整</h2>
+    <div class="row"><span class="sub">直接改成</span><input id="setVal" type="number" min="0" max="100"><button id="setBtn" class="primary">改</button><button id="openFile">打开文件所在位置</button></div>
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="affectionEnabled"> 开启好感变化</label>
+    <div class="miku-grid3">
+      <div><label for="affectionMaxStep">一次最多变</label><input id="affectionMaxStep" type="number" min="1" max="10"></div>
+      <div><label for="affectionDayCap">一天最多累计变</label><input id="affectionDayCap" type="number" min="1" max="50"></div>
+      <div><label for="moodHalfLife">心情半衰期（分钟）</label><input id="moodHalfLife" type="number" min="1" max="240"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button id="saveCfg" class="primary">保存设置</button><span id="ok"></span></div>
+  </section>
+  <script src="affection.js"></script>
+</body></html>

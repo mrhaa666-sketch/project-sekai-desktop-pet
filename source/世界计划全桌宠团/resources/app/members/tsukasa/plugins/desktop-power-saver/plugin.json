@@ -1,0 +1,10 @@
+{
+  "id": "desktop-power-saver",
+  "name": "桌宠省电模式",
+  "version": "1.0.0",
+  "description": "空闲和隐藏时降低 Live2D 刷新率，互动、通话和播放语音时自动提速。",
+  "main": "main.js",
+  "renderer": "renderer.js",
+  "apiVersion": 1,
+  "pets": ["*"]
+}
