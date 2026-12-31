@@ -10,7 +10,7 @@ const OUTFITS = {
 };
 let outfit = OUTFITS[new URLSearchParams(location.search).get('outfit')] ? new URLSearchParams(location.search).get('outfit') : 'uniform';
 const BUBBLE_SPACE = 92;                  // 窗口顶部留给气泡的高度
-const SS = +(new URLSearchParams(location.search).get('ss') || 2);   // 超采样倍数
+const SS = +(new URLSearchParams(location.search).get('ss') || 1);   // 超采样倍数
 
 let settings = { name: '', view: new URLSearchParams(location.search).get('view') || 'full' };
 const motionCache = new Map();
@@ -66,16 +66,18 @@ async function init() {
     backgroundAlpha: 0,
     antialias: true,
     autoDensity: true,
-    // 超采样：按屏幕密度的 2 倍渲染再缩小，线条和发丝更细腻（最高 3 倍）
+    autoStart: false,  // 按屏幕原生密度绘制，调试时可用 ss 覆盖
     resolution: Math.min(3, (window.devicePixelRatio || 1) * SS),
     preserveDrawingBuffer: true,   // 为了读像素判断鼠标是否在人物身上
   });
   document.getElementById('stage').appendChild(app.view);
+  // 点击由 setupPointer 处理，无需 PIXI 在每个屏幕刷新周期做命中检测。
+  const interaction = app.renderer.plugins.interaction;
+  if (interaction) interaction.useSystemTicker = false;
   setupRenderRecovery();
 
   if (settings.outfit && OUTFITS[settings.outfit] && !new URLSearchParams(location.search).get('outfit')) outfit = settings.outfit;
   await loadModel();
-  if (!MANUAL) app.ticker.add(() => step(app.ticker.deltaMS));
 
   resizeStage();
   window.addEventListener('resize', resizeStage);
@@ -86,6 +88,13 @@ async function init() {
   if (MANUAL) model.alpha = 1; else fadeIn();
   setupPointer();
   setupGaze();
+  if (!MANUAL) {
+    if (api && api.onPetVisible) api.onPetVisible(setPetVisible);
+    else {
+      document.addEventListener('visibilitychange', () => setPetVisible(!document.hidden));
+      setPetVisible(!document.hidden);
+    }
+  }
   if (!MANUAL) { scheduleIdleMove(); scheduleIdleTalk(); }   // 逐帧测试时不插入随机小动作和自言自语
 
   if (api) {
@@ -125,15 +134,38 @@ async function init() {
   if (!MANUAL) setTimeout(greet, 600);
 }
 
+// 用实际间隔推进 Live2D，避免高刷新率屏幕上每次刷新都唤醒渲染器。
+let frameTimer, lastFrame, petVisible = false, contextLost = false;
+function drawPetFrame() {
+  if (!petVisible || contextLost) return;
+  const now = performance.now();
+  const active = dragging || voicePlaying || (window.Call && Call.active) || (reacting && !dozing);
+  const fps = active ? 30 : dozing ? 10 : 15;
+  frameTimer = setTimeout(drawPetFrame, 1000 / fps);
+  step(Math.min(100, now - lastFrame));
+  lastFrame = now;
+  app.render();
+}
+function setPetVisible(visible) {
+  clearTimeout(frameTimer);
+  petVisible = visible;
+  if (visible && !contextLost && !MANUAL) {
+    lastFrame = performance.now() - 16;
+    drawPetFrame();
+  }
+}
+
 function setupRenderRecovery() {
   app.view.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
-    app.stop();
+    contextLost = true;
+    clearTimeout(frameTimer);
     if (api && api.renderHealth) api.renderHealth('webgl-lost');
   });
   app.view.addEventListener('webglcontextrestored', () => {
     if (api && api.renderHealth) api.renderHealth('webgl-restored');
-    else app.start();
+    contextLost = false;
+    setPetVisible(petVisible);
   });
 }
 

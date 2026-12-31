@@ -306,14 +306,35 @@ function createWindow() {
   });
 
   // 每个窗口只保留一个鼠标定时器；销毁时清理，避免重建后叠加。
-  const cursorTimer = setInterval(() => {
-    if (petWin.isDestroyed() || !petWin.isVisible() || petWin.webContents.isCrashed() || petWin.webContents.isLoading()) return;
+  let cursorTimer, lastCursor, lastSent = 0;
+  function pollCursor() {
+    if (petWin.isDestroyed()) return;
+    const wc = petWin.webContents;
+    if (wc.isCrashed()) return;
     const c = screen.getCursorScreenPoint();
     const b = petWin.getBounds();
-    try { petWin.webContents.send('cursor', { x: c.x - b.x, y: c.y - b.y }); } catch (e) {}
-  }, 33);
+    const x = c.x - b.x, y = c.y - b.y;
+    const moved = !lastCursor || lastCursor.x !== x || lastCursor.y !== y;
+    // 静止时保留低频同步，换装和打瞌睡后仍能校正视线。
+    if (moved || Date.now() - lastSent >= 1000) {
+      lastCursor = { x, y };
+      lastSent = Date.now();
+      wc.send('cursor', lastCursor);
+    }
+    cursorTimer = setTimeout(pollCursor, moved ? 40 : 150);
+  }
+  function syncPetVisibility() {
+    clearTimeout(cursorTimer);
+    if (petWin.isDestroyed() || petWin.webContents.isCrashed()) return;
+    const visible = petWin.isVisible() && !petWin.isMinimized();
+    petWin.webContents.send('pet-visible', visible);
+    lastCursor = null;
+    if (visible) pollCursor();
+  }
+  for (const event of ['show', 'hide', 'minimize', 'restore']) petWin.on(event, syncPetVisibility);
+  petWin.webContents.on('did-finish-load', syncPetVisibility);
   petWin.on('closed', () => {
-    clearInterval(cursorTimer);
+    clearTimeout(cursorTimer);
     if (win !== petWin) return;
     win = null; windowRecovery = null; petReady = false; petWantsVisible = false; drag = null;
     refreshTrayMenu();

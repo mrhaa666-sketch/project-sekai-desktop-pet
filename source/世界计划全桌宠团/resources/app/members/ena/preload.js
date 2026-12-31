@@ -1,6 +1,14 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
+// 模型加载期间窗口也可能被隐藏，保留最后一次通知。
+let petVisible = true, visibilityListener;
+ipcRenderer.on('pet-visible', (_event, visible) => {
+  petVisible = visible;
+  if (visibilityListener) visibilityListener(visible);
+});
+
 contextBridge.exposeInMainWorld('petAPI', {
+  onPetVisible: (cb) => { visibilityListener = cb; cb(petVisible); },
   getSettings: () => ipcRenderer.invoke('get-settings'),
   renderHealth: (state) => ipcRenderer.send('render-health', state),
   recordSpeech: (entry) => ipcRenderer.send('pet-spoken', entry),

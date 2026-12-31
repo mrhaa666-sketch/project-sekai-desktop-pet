@@ -7,7 +7,7 @@ const OUTFITS = {"uniform": {"dir": "model", "file": "v2_10_an_school_t09.model3
 const MOTION_FILES = {"uniform": {"m-adult09-pose": "motions/w-happy02-pose.motion3.json", "m-adult18-lookdown": "motions/w-sing01-lookdown.motion3.json", "m-adult18-nod": "motions/w-happy02-nod.motion3.json", "m-adult18-pose": "motions/w-happy02-pose.motion3.json", "m-adult18-tilthead": "motions/w-adult01-tilthead.motion3.json", "m-adult18-trouble": "motions/w-adult02-trouble.motion3.json", "m-cool03-blushed": "motions/w-adult01-blushed.motion3.json", "m-cool03-pose": "motions/w-happy02-pose.motion3.json", "m-cool03-trouble": "motions/w-adult02-trouble.motion3.json", "m-cool08-pose": "motions/w-happy02-pose.motion3.json", "m-cool08-think": "motions/w-adult01-think.motion3.json", "m-cool08-thinkB": "motions/w-adult01-tilthead.motion3.json", "m-normal13-angry": "motions/w-cool10-angry.motion3.json", "m-normal13-forward": "motions/w-cool10-forward.motion3.json", "m-normal13-lookdown": "motions/w-sing01-lookdown.motion3.json", "m-normal13-nod": "motions/w-happy02-nod.motion3.json", "m-normal13-pride": "motions/w-happy02-pose.motion3.json", "m-normal13-shakehead": "motions/w-adult12-shakehead.motion3.json", "m-normal13-sigh": "motions/w-cool13-sigh.motion3.json", "m-normal13-tilthead": "motions/w-adult01-tilthead.motion3.json", "m-normal14-angry": "motions/w-cool10-angry.motion3.json", "m-normal14-lookaround": "motions/w-normal15-lookaround.motion3.json", "m-normal14-lookdown": "motions/w-sing01-lookdown.motion3.json", "m-normal14-pride": "motions/w-happy02-pose.motion3.json", "m-normal14-shakehead": "motions/w-adult12-shakehead.motion3.json", "m-normal14-sigh": "motions/w-cool13-sigh.motion3.json", "m-normal16-nod": "motions/w-happy02-nod.motion3.json", "m-normal16-pose": "motions/w-happy02-pose.motion3.json", "m-normal16-shakehead": "motions/w-adult12-shakehead.motion3.json", "m-normal16-tilthead": "motions/w-adult01-tilthead.motion3.json", "m-normal17-forward": "motions/w-cool10-forward.motion3.json", "m-normal17-nod": "motions/w-happy02-nod.motion3.json", "m-normal17-smug": "motions/w-cute14-smug.motion3.json", "m-proud07-nod": "motions/w-happy02-nod.motion3.json", "face_angry_01": "motions/face_angry_01.motion3.json", "face_angry_02": "motions/face_angry_02.motion3.json", "face_angry_04": "motions/face_angry_04.motion3.json", "face_closeeye_01": "motions/face_closeeye_01.motion3.json", "face_closeeye_02": "motions/face_closeeye_02.motion3.json", "face_dcnormal_01": "motions/face_normal_01.motion3.json", "face_dcsad_01": "motions/face_sad_01.motion3.json", "face_dcserious_01": "motions/face_serious_01.motion3.json", "face_dcsmile_01": "motions/face_smile_01.motion3.json", "face_dctrouble_04": "motions/face_trouble_01.motion3.json", "face_disgust_01": "motions/face_disgust_01.motion3.json", "face_doya_01": "motions/face_smile_01.motion3.json", "face_e_01": "motions/face_e_01.motion3.json", "face_fever_03": "motions/face_smile_01.motion3.json", "face_lookaway_01l": "motions/face_lookaway_01.motion3.json", "face_lookaway_01r": "motions/face_lookaway_01.motion3.json", "face_normal_01": "motions/face_normal_01.motion3.json", "face_sad_01": "motions/face_sad_01.motion3.json", "face_sad_02": "motions/face_sad_02.motion3.json", "face_sad_05": "motions/face_sad_05.motion3.json", "face_sad_07": "motions/face_sad_01.motion3.json", "face_scared_01": "motions/face_scared_01.motion3.json", "face_serious_01": "motions/face_serious_01.motion3.json", "face_serious_02": "motions/face_serious_02.motion3.json", "face_serious_03": "motions/face_serious_01.motion3.json", "face_shy_01": "motions/face_shy_01.motion3.json", "face_shy_02": "motions/face_shy_02.motion3.json", "face_smallmouth_01": "motions/face_smallmouth_01.motion3.json", "face_smile_01": "motions/face_smile_01.motion3.json", "face_smile_02": "motions/face_smile_02.motion3.json", "face_smile_03": "motions/face_smile_03.motion3.json", "face_smile_04": "motions/face_smile_04.motion3.json", "face_smile_05": "motions/face_smile_05.motion3.json", "face_sparkling_01": "motions/face_sparkling_01.motion3.json", "face_sparkling_02": "motions/face_sparkling_02.motion3.json", "face_surprise_01": "motions/face_surprise_01.motion3.json", "face_surprise_02": "motions/face_surprise_02.motion3.json", "face_trouble_01": "motions/face_trouble_01.motion3.json", "face_trouble_02": "motions/face_trouble_01.motion3.json", "face_trouble_03": "motions/face_trouble_01.motion3.json", "face_trouble_04": "motions/face_trouble_01.motion3.json", "face_trouble_06": "motions/face_trouble_01.motion3.json", "face_worry_01": "motions/face_worry_01.motion3.json"}, "unit": {"m-adult09-pose": "motions/w-happy02-pose.motion3.json", "m-adult18-lookdown": "motions/w-sing01-lookdown.motion3.json", "m-adult18-nod": "motions/w-happy02-nod.motion3.json", "m-adult18-pose": "motions/w-happy02-pose.motion3.json", "m-adult18-tilthead": "motions/w-adult01-tilthead.motion3.json", "m-adult18-trouble": "motions/w-adult02-trouble.motion3.json", "m-cool03-blushed": "motions/w-adult01-blushed.motion3.json", "m-cool03-pose": "motions/w-happy02-pose.motion3.json", "m-cool03-trouble": "motions/w-adult02-trouble.motion3.json", "m-cool08-pose": "motions/w-happy02-pose.motion3.json", "m-cool08-think": "motions/w-adult01-think.motion3.json", "m-cool08-thinkB": "motions/w-adult01-tilthead.motion3.json", "m-normal13-angry": "motions/w-cool10-angry.motion3.json", "m-normal13-forward": "motions/w-cool10-forward.motion3.json", "m-normal13-lookdown": "motions/w-sing01-lookdown.motion3.json", "m-normal13-nod": "motions/w-happy02-nod.motion3.json", "m-normal13-pride": "motions/w-happy02-pose.motion3.json", "m-normal13-shakehead": "motions/w-adult12-shakehead.motion3.json", "m-normal13-sigh": "motions/w-cool13-sigh.motion3.json", "m-normal13-tilthead": "motions/w-adult01-tilthead.motion3.json", "m-normal14-angry": "motions/w-cool10-angry.motion3.json", "m-normal14-lookaround": "motions/w-normal15-lookaround.motion3.json", "m-normal14-lookdown": "motions/w-sing01-lookdown.motion3.json", "m-normal14-pride": "motions/w-happy02-pose.motion3.json", "m-normal14-shakehead": "motions/w-adult12-shakehead.motion3.json", "m-normal14-sigh": "motions/w-cool13-sigh.motion3.json", "m-normal16-nod": "motions/w-happy02-nod.motion3.json", "m-normal16-pose": "motions/w-happy02-pose.motion3.json", "m-normal16-shakehead": "motions/w-adult12-shakehead.motion3.json", "m-normal16-tilthead": "motions/w-adult01-tilthead.motion3.json", "m-normal17-forward": "motions/w-cool10-forward.motion3.json", "m-normal17-nod": "motions/w-happy02-nod.motion3.json", "m-normal17-smug": "motions/w-cute14-smug.motion3.json", "m-proud07-nod": "motions/w-happy02-nod.motion3.json", "face_angry_01": "motions/face_angry_01.motion3.json", "face_angry_02": "motions/face_angry_02.motion3.json", "face_angry_04": "motions/face_angry_04.motion3.json", "face_closeeye_01": "motions/face_closeeye_01.motion3.json", "face_closeeye_02": "motions/face_closeeye_02.motion3.json", "face_dcnormal_01": "motions/face_normal_01.motion3.json", "face_dcsad_01": "motions/face_sad_01.motion3.json", "face_dcserious_01": "motions/face_serious_01.motion3.json", "face_dcsmile_01": "motions/face_smile_01.motion3.json", "face_dctrouble_04": "motions/face_trouble_01.motion3.json", "face_disgust_01": "motions/face_disgust_01.motion3.json", "face_doya_01": "motions/face_smile_01.motion3.json", "face_e_01": "motions/face_e_01.motion3.json", "face_fever_03": "motions/face_smile_01.motion3.json", "face_lookaway_01l": "motions/face_lookaway_01.motion3.json", "face_lookaway_01r": "motions/face_lookaway_01.motion3.json", "face_normal_01": "motions/face_normal_01.motion3.json", "face_sad_01": "motions/face_sad_01.motion3.json", "face_sad_02": "motions/face_sad_02.motion3.json", "face_sad_05": "motions/face_sad_05.motion3.json", "face_sad_07": "motions/face_sad_01.motion3.json", "face_scared_01": "motions/face_scared_01.motion3.json", "face_serious_01": "motions/face_serious_01.motion3.json", "face_serious_02": "motions/face_serious_02.motion3.json", "face_serious_03": "motions/face_serious_01.motion3.json", "face_shy_01": "motions/face_shy_01.motion3.json", "face_shy_02": "motions/face_shy_02.motion3.json", "face_smallmouth_01": "motions/face_smallmouth_01.motion3.json", "face_smile_01": "motions/face_smile_01.motion3.json", "face_smile_02": "motions/face_smile_02.motion3.json", "face_smile_03": "motions/face_smile_03.motion3.json", "face_smile_04": "motions/face_smile_04.motion3.json", "face_smile_05": "motions/face_smile_05.motion3.json", "face_sparkling_01": "motions/face_sparkling_01.motion3.json", "face_sparkling_02": "motions/face_sparkling_02.motion3.json", "face_surprise_01": "motions/face_surprise_01.motion3.json", "face_surprise_02": "motions/face_surprise_02.motion3.json", "face_trouble_01": "motions/face_trouble_01.motion3.json", "face_trouble_02": "motions/face_trouble_01.motion3.json", "face_trouble_03": "motions/face_trouble_01.motion3.json", "face_trouble_04": "motions/face_trouble_01.motion3.json", "face_trouble_06": "motions/face_trouble_01.motion3.json", "face_worry_01": "motions/face_worry_01.motion3.json"}, "casual": {"m-adult09-pose": "motions/w-happy02-pose.motion3.json", "m-adult18-lookdown": "motions/w-sing01-lookdown.motion3.json", "m-adult18-nod": "motions/w-happy02-nod.motion3.json", "m-adult18-pose": "motions/w-happy02-pose.motion3.json", "m-adult18-tilthead": "motions/w-adult01-tilthead.motion3.json", "m-adult18-trouble": "motions/w-adult02-trouble.motion3.json", "m-cool03-blushed": "motions/w-adult01-blushed.motion3.json", "m-cool03-pose": "motions/w-happy02-pose.motion3.json", "m-cool03-trouble": "motions/w-adult02-trouble.motion3.json", "m-cool08-pose": "motions/w-happy02-pose.motion3.json", "m-cool08-think": "motions/w-adult01-think.motion3.json", "m-cool08-thinkB": "motions/w-adult01-tilthead.motion3.json", "m-normal13-angry": "motions/w-cool10-angry.motion3.json", "m-normal13-forward": "motions/w-cool10-forward.motion3.json", "m-normal13-lookdown": "motions/w-sing01-lookdown.motion3.json", "m-normal13-nod": "motions/w-happy02-nod.motion3.json", "m-normal13-pride": "motions/w-happy02-pose.motion3.json", "m-normal13-shakehead": "motions/w-adult12-shakehead.motion3.json", "m-normal13-sigh": "motions/w-cool13-sigh.motion3.json", "m-normal13-tilthead": "motions/w-adult01-tilthead.motion3.json", "m-normal14-angry": "motions/w-cool10-angry.motion3.json", "m-normal14-lookaround": "motions/w-normal15-lookaround.motion3.json", "m-normal14-lookdown": "motions/w-sing01-lookdown.motion3.json", "m-normal14-pride": "motions/w-happy02-pose.motion3.json", "m-normal14-shakehead": "motions/w-adult12-shakehead.motion3.json", "m-normal14-sigh": "motions/w-cool13-sigh.motion3.json", "m-normal16-nod": "motions/w-happy02-nod.motion3.json", "m-normal16-pose": "motions/w-happy02-pose.motion3.json", "m-normal16-shakehead": "motions/w-adult12-shakehead.motion3.json", "m-normal16-tilthead": "motions/w-adult01-tilthead.motion3.json", "m-normal17-forward": "motions/w-cool10-forward.motion3.json", "m-normal17-nod": "motions/w-happy02-nod.motion3.json", "m-normal17-smug": "motions/w-cute14-smug.motion3.json", "m-proud07-nod": "motions/w-happy02-nod.motion3.json", "face_angry_01": "motions/face_angry_01.motion3.json", "face_angry_02": "motions/face_angry_02.motion3.json", "face_angry_04": "motions/face_angry_04.motion3.json", "face_closeeye_01": "motions/face_normal_01.motion3.json", "face_closeeye_02": "motions/face_closeeye_02.motion3.json", "face_dcnormal_01": "motions/face_normal_01.motion3.json", "face_dcsad_01": "motions/face_sad_01.motion3.json", "face_dcserious_01": "motions/face_serious_01.motion3.json", "face_dcsmile_01": "motions/face_normal_01.motion3.json", "face_dctrouble_04": "motions/face_normal_01.motion3.json", "face_disgust_01": "motions/face_disgust_01.motion3.json", "face_doya_01": "motions/face_ossmile_01.motion3.json", "face_e_01": "motions/face_e_01.motion3.json", "face_fever_03": "motions/face_ossmile_01.motion3.json", "face_lookaway_01l": "motions/face_lookaway_01.motion3.json", "face_lookaway_01r": "motions/face_lookaway_01.motion3.json", "face_normal_01": "motions/face_normal_01.motion3.json", "face_sad_01": "motions/face_sad_01.motion3.json", "face_sad_02": "motions/face_sad_02.motion3.json", "face_sad_05": "motions/face_sad_05.motion3.json", "face_sad_07": "motions/face_sad_01.motion3.json", "face_scared_01": "motions/face_scared_01.motion3.json", "face_serious_01": "motions/face_serious_01.motion3.json", "face_serious_02": "motions/face_serious_02.motion3.json", "face_serious_03": "motions/face_serious_01.motion3.json", "face_shy_01": "motions/face_shy_01.motion3.json", "face_shy_02": "motions/face_shy_02.motion3.json", "face_smallmouth_01": "motions/face_smallmouth_01.motion3.json", "face_smile_01": "motions/face_normal_01.motion3.json", "face_smile_02": "motions/face_normal_01.motion3.json", "face_smile_03": "motions/face_normal_01.motion3.json", "face_smile_04": "motions/face_normal_01.motion3.json", "face_smile_05": "motions/face_smile_05.motion3.json", "face_sparkling_01": "motions/face_sparkling_01.motion3.json", "face_sparkling_02": "motions/face_sparkling_02.motion3.json", "face_surprise_01": "motions/face_surprise_01.motion3.json", "face_surprise_02": "motions/face_surprise_02.motion3.json", "face_trouble_01": "motions/face_normal_01.motion3.json", "face_trouble_02": "motions/face_normal_01.motion3.json", "face_trouble_03": "motions/face_normal_01.motion3.json", "face_trouble_04": "motions/face_normal_01.motion3.json", "face_trouble_06": "motions/face_normal_01.motion3.json", "face_worry_01": "motions/face_worry_01.motion3.json"}};
 let outfit = OUTFITS[new URLSearchParams(location.search).get('outfit')] ? new URLSearchParams(location.search).get('outfit') : 'uniform';
 const BUBBLE_SPACE = 222;                 // 窗口顶部留给气泡的高度（和 main.js 的 HEADROOM 一起改：92 + 130）
-const SS = +(new URLSearchParams(location.search).get('ss') || 2);   // 超采样倍数
+const SS = +(new URLSearchParams(location.search).get('ss') || 1);   // 超采样倍数
 
 let settings = { name: '', view: new URLSearchParams(location.search).get('view') || 'full' };
 const motionCache = new Map();
@@ -65,16 +65,18 @@ async function init() {
     backgroundAlpha: 0,
     antialias: true,
     autoDensity: true,
-    // 超采样：按屏幕密度的 2 倍渲染再缩小，线条和发丝更细腻（最高 3 倍）
+    autoStart: false,  // 按屏幕原生密度绘制，调试时可用 ss 覆盖
     resolution: Math.min(3, (window.devicePixelRatio || 1) * SS),
     preserveDrawingBuffer: true,   // 为了读像素判断鼠标是否在人物身上
   });
   document.getElementById('stage').appendChild(app.view);
+  // 点击由 setupPointer 处理，无需 PIXI 在每个屏幕刷新周期做命中检测。
+  const interaction = app.renderer.plugins.interaction;
+  if (interaction) interaction.useSystemTicker = false;
   setupRenderRecovery();
 
   if (settings.outfit && OUTFITS[settings.outfit] && !new URLSearchParams(location.search).get('outfit')) outfit = settings.outfit;
   await loadModel();
-  if (!MANUAL) app.ticker.add(() => step(app.ticker.deltaMS));
 
   resizeStage();
   window.addEventListener('resize', resizeStage);
@@ -85,6 +87,13 @@ async function init() {
   if (MANUAL) model.alpha = 1; else fadeIn();
   setupPointer();
   setupGaze();
+  if (!MANUAL) {
+    if (api && api.onPetVisible) api.onPetVisible(setPetVisible);
+    else {
+      document.addEventListener('visibilitychange', () => setPetVisible(!document.hidden));
+      setPetVisible(!document.hidden);
+    }
+  }
   if (!MANUAL) { scheduleIdleMove(); scheduleIdleTalk(); }   // 逐帧测试时不插入随机小动作和自言自语
 
   if (api) {
@@ -127,15 +136,38 @@ async function init() {
   if (!MANUAL) setTimeout(greet, 600);
 }
 
+// 用实际间隔推进 Live2D，避免高刷新率屏幕上每次刷新都唤醒渲染器。
+let frameTimer, lastFrame, petVisible = false, contextLost = false;
+function drawPetFrame() {
+  if (!petVisible || contextLost) return;
+  const now = performance.now();
+  const active = dragging || voicePlaying || (window.Call && Call.active) || (reacting && !dozing);
+  const fps = active ? 30 : dozing ? 10 : 15;
+  frameTimer = setTimeout(drawPetFrame, 1000 / fps);
+  step(Math.min(100, now - lastFrame));
+  lastFrame = now;
+  app.render();
+}
+function setPetVisible(visible) {
+  clearTimeout(frameTimer);
+  petVisible = visible;
+  if (visible && !contextLost && !MANUAL) {
+    lastFrame = performance.now() - 16;
+    drawPetFrame();
+  }
+}
+
 function setupRenderRecovery() {
   app.view.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
-    app.stop();
+    contextLost = true;
+    clearTimeout(frameTimer);
     if (api && api.renderHealth) api.renderHealth('webgl-lost');
   });
   app.view.addEventListener('webglcontextrestored', () => {
     if (api && api.renderHealth) api.renderHealth('webgl-restored');
-    else app.start();
+    contextLost = false;
+    setPetVisible(petVisible);
   });
 }
 
