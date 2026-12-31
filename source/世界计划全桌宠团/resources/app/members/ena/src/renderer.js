@@ -167,24 +167,28 @@ async function init() {
   if (!MANUAL) setTimeout(greet, 600);
 }
 
-// 用实际间隔推进 Live2D，避免高刷新率屏幕上每次刷新都唤醒渲染器。
-let frameTimer, lastFrame, petVisible = false, contextLost = false;
-function drawPetFrame() {
+// 跟随屏幕刷新，保留不足一帧的时间，避免在高刷新率下累积误差。
+let frameRequest, lastFrame, nextFrame, petVisible = false, contextLost = false;
+function drawPetFrame(now) {
   if (!petVisible || contextLost) return;
-  const now = performance.now();
+  frameRequest = requestAnimationFrame(drawPetFrame);
   const active = dragging || voicePlaying || (window.Call && Call.active) || (reacting && !dozing);
-  const fps = active ? 30 : dozing ? 10 : 15;
-  frameTimer = setTimeout(drawPetFrame, 1000 / fps);
+  const interval = 1000 / (active ? 60 : 30);
+  nextFrame = Math.min(nextFrame, lastFrame + interval);
+  if (now + 0.5 < nextFrame) return;
+  // 长时间阻塞后直接跳过丢失的帧。
+  nextFrame = now - nextFrame >= interval ? now + interval : nextFrame + interval;
   step(Math.min(100, now - lastFrame));
   lastFrame = now;
   app.render();
 }
 function setPetVisible(visible) {
-  clearTimeout(frameTimer);
+  cancelAnimationFrame(frameRequest);
   petVisible = visible;
   if (visible && !contextLost && !MANUAL) {
-    lastFrame = performance.now() - 16;
-    drawPetFrame();
+    nextFrame = performance.now();
+    lastFrame = nextFrame - 16;
+    drawPetFrame(nextFrame);
   }
 }
 
@@ -192,7 +196,7 @@ function setupRenderRecovery() {
   app.view.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
     contextLost = true;
-    clearTimeout(frameTimer);
+    cancelAnimationFrame(frameRequest);
     if (api && api.renderHealth) api.renderHealth('webgl-lost');
   });
   app.view.addEventListener('webglcontextrestored', () => {
