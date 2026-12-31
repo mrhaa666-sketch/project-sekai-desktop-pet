@@ -6,7 +6,7 @@
  *  - 识别是「说完一句再整段识别」，不是边说边出字的流式识别。
  *  - 未来说话时麦克风照常开着，但不提交识别（半双工），所以不会把未来自己的声音当成你说的话；
  *    想打断未来，点「停止」按钮。开口直接打断，留到以后再做。
- *  - 字幕按句出现；日语优先使用配音时间点跟读，缺失时按时长估算；中文按句内进度高亮。
+ *  - 字幕是一句日语对应一句中文，在那句开始播放时出现；没有逐字对齐。
  */
 
 const Call = {
@@ -485,38 +485,18 @@ function waitMs(ms, myTurn) {
 
 // 播放一句：用和平时一样的口型；返回在播完（或被停止）时结束
 // 日语字幕跟读：按配音服务给的逐字时间点，念到哪里亮到哪里
-let cancelKaraoke = null;
-function karaoke(words, src, startAt, duration) {
-  if (cancelKaraoke) cancelKaraoke();
-  if (settings.callKaraoke === false) return;
-  const ja = bubble.querySelector('.ja');
-  const zh = bubble.querySelector('.zh');
-  if (!ja && !zh) return;
-  const source = ja || zh;
-  const times = SubtitleTiming.timeline(source.textContent, ja ? words : [], duration * 1000);
-  const decorate = (el) => {
-    if (!el) return [];
-    const chars = Array.from(el.textContent);
-    el.textContent = ''; el.classList.add('karaoke');
-    return chars.map(c => { const sp = document.createElement('span'); sp.textContent = c; sp.className = 'k'; el.appendChild(sp); return sp; });
-  };
-  const sourceSpans = decorate(source);
-  const translated = ja && zh ? decorate(zh) : [];
-  let frame = null, stopped = false;
-  cancelKaraoke = () => { stopped = true; if (frame !== null) cancelAnimationFrame(frame); };
+function karaoke(words, src, startAt) {
+  const el = bubble.querySelector('.ja');
+  if (!el || !words || !words.length || settings.callKaraoke === false) return;
+  const chars = Array.from(el.textContent);
+  el.textContent = '';
+  const spans = chars.map((c) => { const sp = document.createElement('span'); sp.textContent = c; sp.className = 'k'; el.appendChild(sp); return sp; });
+  el.classList.add('karaoke');
   const tick = () => {
-    // A stopped/replaced sentence stays at its last position. Never flash the unspoken text.
-    if (stopped || !source.isConnected || !bubble.classList.contains('show')) return;
-    if (voiceSrc !== src) return;
-    const ms = Math.max(0, (audioCtx.currentTime - startAt) * 1000);
-    let count = 0;
-    for (let i=0;i<sourceSpans.length;i++) {
-      const on = ms >= times[i]; sourceSpans[i].classList.toggle('on',on); if(on) count++;
-    }
-    // Translation follows sentence progress, not a fabricated Japanese/Chinese word alignment.
-    const translatedCount = Math.floor(count * translated.length / Math.max(1, sourceSpans.length));
-    translated.forEach((sp,i) => sp.classList.toggle('on',i<translatedCount));
-    frame = requestAnimationFrame(tick);
+    if (voiceSrc !== src) { spans.forEach((sp) => sp.classList.add('on')); return; }   // 播完或被停止：全部亮起
+    const ms = (audioCtx.currentTime - startAt) * 1000;
+    for (const w of words) if (w.t0 <= ms) for (let k = w.b; k < w.e && k < spans.length; k++) spans[k].classList.add('on');
+    requestAnimationFrame(tick);
   };
   tick();
 }
@@ -547,7 +527,7 @@ function playSegment(b64, onStart, myTurn, words) {
       src.start();
       onStart();
       clearTimeout(bubbleTimer);
-      karaoke(words, src, startAt, buf.duration);
+      karaoke(words, src, startAt);
     } catch (e) {
       releaseVoiceTurn(ticket);
       console.warn('segment play failed', e);

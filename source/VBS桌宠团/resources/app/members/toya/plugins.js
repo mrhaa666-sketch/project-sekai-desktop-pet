@@ -60,6 +60,7 @@ class PluginManager {
   _loadState() {
     try {
       const s = JSON.parse(fs.readFileSync(this.stateFile, 'utf8'));
+      // enabled 必须是普通对象（typeof null 也是 'object'，要单独排除）
       if (s && s.enabled && typeof s.enabled === 'object' && !Array.isArray(s.enabled)) this.state.enabled = s.enabled;
     } catch (e) {}
   }
@@ -114,7 +115,8 @@ class PluginManager {
     let m;
     try { m = JSON.parse(fs.readFileSync(path.join(dir, 'plugin.json'), 'utf8').replace(/^﻿/, '')); }
     catch (e) { return { ...base, id: 'invalid@' + source + ':' + path.basename(dir), problem: fs.existsSync(path.join(dir, 'plugin.json')) ? 'plugin.json 不是有效的 JSON：' + errText(e) : '缺少 plugin.json' }; }
-    if (!m || typeof m !== 'object' || Array.isArray(m)) return { ...base, id: 'invalid@' + source + ':' + path.basename(dir), problem: 'plugin.json 必须是 JSON 对象' };
+    // 清单必须是 JSON 对象：null、数组、数字、字符串都算无效，只把这一个插件标成不可用，不影响扫描其它插件
+    if (!m || typeof m !== 'object' || Array.isArray(m)) return { ...base, id: 'invalid@' + source + ':' + path.basename(dir), problem: 'plugin.json 的内容必须是一个 JSON 对象（{ ... }）' };
     const r = { ...base, manifest: m, id: String(m.id || ''), name: String(m.name || m.id || path.basename(dir)), version: String(m.version || ''), description: String(m.description || ''), author: String(m.author || '') };
     if (!ID_RE.test(r.id)) { r.problem = 'plugin.json 里的 id 只能用英文字母、数字、点、下划线和连字符'; r.id = 'invalid@' + source + ':' + path.basename(dir); return r; }
     const main = String(m.main || 'main.js');

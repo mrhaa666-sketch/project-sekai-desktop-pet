@@ -429,10 +429,8 @@ async function playVoice(b64, seq, words, onStart) {
     src.connect(gain); gain.connect(an); an.connect(audioCtx.destination);
     src.onended = () => { releaseVoiceTurn(ticket); if (voiceSrc === src) { voiceSrc = null; analyser = null; voicePlaying = false; extendBubble(1200); } };
     voiceSrc = src; analyser = an; voicePlaying = true;
-    const startAt = audioCtx.currentTime;
     src.start();
     if (onStart) onStart();
-    karaoke(words, src, startAt);
     // 气泡和表情至少保持到说完
     const ms = buf.duration * 1000;
     voiceEndAt = clock + buf.duration;

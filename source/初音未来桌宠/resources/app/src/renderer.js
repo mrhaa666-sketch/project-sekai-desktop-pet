@@ -513,7 +513,6 @@ let mouth = 0, voiceEndAt = 0, mouthHold = null;   // mouthHold：调试用，�
 const ampBuf = new Float32Array(1024);
 
 function stopVoice() {
-  if (typeof cancelKaraoke === 'function') cancelKaraoke();
   if (voiceSrc) { try { voiceSrc.onended = null; voiceSrc.stop(); } catch (e) {} }
   if (voiceSrc) extendBubble(1200);
   voiceSrc = null; analyser = null; voicePlaying = false;
@@ -538,10 +537,8 @@ async function playVoice(b64, seq, words, onStart) {
     src.connect(gain); gain.connect(an); an.connect(audioCtx.destination);
     src.onended = () => { if (voiceSrc === src) { voiceSrc = null; analyser = null; voicePlaying = false; extendBubble(1200); } };
     voiceSrc = src; analyser = an; voicePlaying = true;
-    const startAt = audioCtx.currentTime;
     src.start();
     if (onStart) onStart();
-    karaoke(words, src, startAt, buf.duration);
     // 气泡和表情至少保持到说完
     const ms = buf.duration * 1000;
     voiceEndAt = clock + buf.duration;

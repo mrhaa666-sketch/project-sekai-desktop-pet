@@ -1,1 +1,6 @@
-{"name": "nene-desktop-pet", "main": "main.js", "version": "2.0.0"}
+{
+  "name": "nene-desktop-pet",
+  "main": "main.js",
+  "version": "2.0.0",
+  "license": "CC-BY-NC-SA-4.0"
+}
