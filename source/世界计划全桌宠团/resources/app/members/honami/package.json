@@ -4,7 +4,7 @@
   "description": "望月穗波 Live2D 桌宠",
   "main": "main.js",
   "keywords": [],
-  "author": "",
+  "author": "bilibili @Yasumi恬小溪(GitHub @mrhaa666-sketch)",
   "license": "CC-BY-NC-SA-4.0",
   "dependencies": {
     "pixi-live2d-display": "^0.4.0",

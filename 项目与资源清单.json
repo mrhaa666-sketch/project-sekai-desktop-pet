@@ -6,7 +6,7 @@
       "version": "1.0.2",
       "entry": "team/main.js",
       "source_directory": "source/25时桌宠团/resources/app",
-      "source_files": 318,
+      "source_files": 324,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/ena/icon.ico",
@@ -45,7 +45,7 @@
       "version": "1.0.2",
       "entry": "team/main.js",
       "source_directory": "source/Leoneed桌宠团/resources/app",
-      "source_files": 265,
+      "source_files": 270,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/honami/icon.png",
@@ -81,7 +81,7 @@
       "version": "1.0.1",
       "entry": "team/main.js",
       "source_directory": "source/MMJ桌宠团/resources/app",
-      "source_files": 228,
+      "source_files": 233,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/airi/icon.png",
@@ -120,7 +120,7 @@
       "version": "1.0.0",
       "entry": "team/main.js",
       "source_directory": "source/VBS桌宠团/resources/app",
-      "source_files": 229,
+      "source_files": 234,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/akito/icon.png",
@@ -154,7 +154,7 @@
       "version": "1.0.0",
       "entry": "team/main.js",
       "source_directory": "source/WxS桌宠团/resources/app",
-      "source_files": 243,
+      "source_files": 248,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/emu/icon.png",
@@ -188,7 +188,7 @@
       "version": "1.0.0",
       "entry": "team/main.js",
       "source_directory": "source/世界计划全桌宠团/resources/app",
-      "source_files": 1232,
+      "source_files": 1253,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/airi/icon.png",
@@ -312,7 +312,7 @@
       "version": "2.0.0",
       "entry": "entry.js",
       "source_directory": "source/东云彰人桌宠/resources/app",
-      "source_files": 58,
+      "source_files": 60,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/akito/icon.png",
@@ -329,7 +329,7 @@
       "version": "1.0.2",
       "entry": "main.js",
       "source_directory": "source/东云绘名桌宠/resources/app",
-      "source_files": 57,
+      "source_files": 58,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.ico",
@@ -345,7 +345,7 @@
       "version": "2.0.0",
       "entry": "entry.js",
       "source_directory": "source/凤笑梦桌宠/resources/app",
-      "source_files": 61,
+      "source_files": 63,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/emu/icon.png",
@@ -362,7 +362,7 @@
       "version": "1.0.2",
       "entry": "main.js",
       "source_directory": "source/初音未来桌宠/resources/app",
-      "source_files": 58,
+      "source_files": 59,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.ico",
@@ -377,7 +377,7 @@
       "version": "2.0.0",
       "entry": "entry.js",
       "source_directory": "source/天马司桌宠/resources/app",
-      "source_files": 61,
+      "source_files": 63,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/tsukasa/icon.png",
@@ -394,7 +394,7 @@
       "version": "1.0.2",
       "entry": "main.js",
       "source_directory": "source/天马咲希桌宠/resources/app",
-      "source_files": 59,
+      "source_files": 60,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.png",
@@ -411,7 +411,7 @@
       "version": "1.0.5",
       "entry": "main.js",
       "source_directory": "source/宵崎奏桌宠/resources/app",
-      "source_files": 59,
+      "source_files": 60,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.ico",
@@ -427,7 +427,7 @@
       "version": "2.0.0",
       "entry": "entry.js",
       "source_directory": "source/小豆泽心羽桌宠/resources/app",
-      "source_files": 58,
+      "source_files": 60,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/kohane/icon.png",
@@ -444,7 +444,7 @@
       "version": "1.0.2",
       "entry": "main.js",
       "source_directory": "source/日野森志步桌宠/resources/app",
-      "source_files": 57,
+      "source_files": 58,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.png",
@@ -460,7 +460,7 @@
       "version": "1.0.1",
       "entry": "main.js",
       "source_directory": "source/日野森雫桌宠/resources/app",
-      "source_files": 53,
+      "source_files": 54,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.png",
@@ -479,7 +479,7 @@
       "version": "1.1.2",
       "entry": "main.js",
       "source_directory": "source/星乃一歌桌宠/resources/app",
-      "source_files": 63,
+      "source_files": 64,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.png",
@@ -497,7 +497,7 @@
       "version": "1.0.6",
       "entry": "main.js",
       "source_directory": "source/晓山瑞希桌宠/resources/app",
-      "source_files": 56,
+      "source_files": 57,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "bin/",
@@ -513,7 +513,7 @@
       "version": "1.0.2",
       "entry": "main.js",
       "source_directory": "source/望月穗波桌宠/resources/app",
-      "source_files": 58,
+      "source_files": 59,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.png",
@@ -529,7 +529,7 @@
       "version": "2.8.7",
       "entry": "main.js",
       "source_directory": "source/朝比奈真冬桌宠/resources/app",
-      "source_files": 57,
+      "source_files": 58,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.png",
@@ -544,7 +544,7 @@
       "version": "1.0.0",
       "entry": "main.js",
       "source_directory": "source/桃井爱莉桌宠/resources/app",
-      "source_files": 53,
+      "source_files": 54,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.png",
@@ -563,7 +563,7 @@
       "version": "1.0.1",
       "entry": "main.js",
       "source_directory": "source/桐谷遥桌宠/resources/app",
-      "source_files": 53,
+      "source_files": 54,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.png",
@@ -582,7 +582,7 @@
       "version": "2.0.0",
       "entry": "entry.js",
       "source_directory": "source/白石杏桌宠/resources/app",
-      "source_files": 58,
+      "source_files": 60,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/an/icon.png",
@@ -599,7 +599,7 @@
       "version": "2.0.0",
       "entry": "entry.js",
       "source_directory": "source/神代类桌宠/resources/app",
-      "source_files": 61,
+      "source_files": 63,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/rui/icon.png",
@@ -616,7 +616,7 @@
       "version": "1.0.1",
       "entry": "main.js",
       "source_directory": "source/花里实乃里桌宠/resources/app",
-      "source_files": 74,
+      "source_files": 75,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.png",
@@ -637,7 +637,7 @@
       "version": "2.0.0",
       "entry": "entry.js",
       "source_directory": "source/草薙宁宁桌宠/resources/app",
-      "source_files": 61,
+      "source_files": 63,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/nene/icon.png",
@@ -654,7 +654,7 @@
       "version": "2.0.0",
       "entry": "entry.js",
       "source_directory": "source/镜音铃桌宠/resources/app",
-      "source_files": 61,
+      "source_files": 63,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "members/rin/icon.png",
@@ -669,7 +669,7 @@
       "version": "1.0.5",
       "entry": "main.js",
       "source_directory": "source/青柳冬弥桌宠/resources/app",
-      "source_files": 52,
+      "source_files": 53,
       "original_license_field": "CC-BY-NC-SA-4.0",
       "resources_to_supply": [
         "icon.png",

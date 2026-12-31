@@ -1,5 +1,9 @@
 # 世界计划桌宠源码
 
+**原作者**　bilibili @Yasumi恬小溪(GitHub @mrhaa666-sketch)
+
+[原作者署名与许可](原作者署名与许可.txt)
+
 基于 Electron 和 Live2D 的非官方同人桌宠。仓库收录 22 个单人桌宠和 6 套团版源码，包括 25 时、Leo/need、MORE MORE JUMP！、Vivid BAD SQUAD、Wonderlands×Showtime，以及世界计划全桌宠团。
 
 - [在线看源码](source)

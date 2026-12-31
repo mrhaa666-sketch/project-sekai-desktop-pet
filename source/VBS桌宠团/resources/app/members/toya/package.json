@@ -7,7 +7,7 @@
     "start": "electron ."
   },
   "keywords": [],
-  "author": "",
+  "author": "bilibili @Yasumi恬小溪(GitHub @mrhaa666-sketch)",
   "license": "CC-BY-NC-SA-4.0",
   "devDependencies": {
     "@electron/packager": "^20.3.0",

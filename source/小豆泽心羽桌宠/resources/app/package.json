@@ -2,5 +2,6 @@
   "name": "vbs-desktop-pets",
   "main": "entry.js",
   "version": "2.0.0",
+  "author": "bilibili @Yasumi恬小溪(GitHub @mrhaa666-sketch)",
   "license": "CC-BY-NC-SA-4.0"
 }
